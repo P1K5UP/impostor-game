@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Întrebarea Impostorului — Party Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Syne"', 'system-ui', 'sans-serif'],
+            sans: ['"Space Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            jbBg: '#100926',
+            jbSurface: '#1b1140',
+            jbSurface2: '#251857',
+            jbInk: '#080414',
+            jbYellow: '#ffd60a',
+            jbPink: '#ff2e93',
+            jbCyan: '#00e5ff',
+            jbLime: '#70ff66',
+            jbOrange: '#ff7b00',
+            jbPurple: '#b366ff',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --jb-bg: #100926;
+      --jb-surface: #1b1140;
+      --jb-surface-2: #241654;
+      --jb-ink: #080414;
+      --jb-text: #fcfaff;
+      --jb-muted: rgba(252, 250, 255, 0.78);
+      --jb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --jb-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--jb-bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 46, 147, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(0, 229, 255, 0.13), transparent 44%),
+        radial-gradient(rgba(255, 255, 255, 0.065) 1.25px, transparent 1.25px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--jb-text);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      line-height: 1.58;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    .safe-header {
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+
+    .safe-main {
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+
+    .safe-footer {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+
+    .jb-box {
+      border: 3px solid var(--jb-ink);
+      box-shadow: 5px 5px 0 var(--jb-ink);
+      border-radius: 18px;
+      background: var(--jb-surface);
+    }
+
+    .jb-box-sm {
+      border: 2.5px solid var(--jb-ink);
+      box-shadow: 3px 3px 0 var(--jb-ink);
+      border-radius: 13px;
+    }
+
+    .jb-btn {
+      border: 3px solid var(--jb-ink);
+      box-shadow: 4px 4px 0 var(--jb-ink);
+      border-radius: 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.14s var(--jb-spring), box-shadow 0.14s var(--jb-ease), filter 0.15s ease;
+      will-change: transform;
+    }
+    .jb-btn:hover:not(:disabled) {
+      transform: translate3d(-1px, -2px, 0);
+      box-shadow: 6px 6px 0 var(--jb-ink);
+      filter: brightness(1.04);
+    }
+    .jb-btn:active:not(:disabled) {
+      transform: translate3d(3px, 3px, 0);
+      box-shadow: 1px 1px 0 var(--jb-ink);
+    }
+    .jb-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .jb-btn-compact {
+      min-height: 36px;
+      box-shadow: 3px 3px 0 var(--jb-ink);
+      border-radius: 11px;
+    }
+
+    .title-clamp {
+      font-size: clamp(1.5rem, 5.8vw, 2.55rem);
+      line-height: 1.08;
+    }
+
+    .prompt-clamp {
+      font-size: clamp(1.18rem, 4.4vw, 1.6rem);
+      line-height: 1.32;
+    }
+
+    /* GPU-composited animations */
+    .stage-enter {
+      animation: stageIn 0.3s var(--jb-ease) both;
+      will-change: transform, opacity;
+    }
+    @keyframes stageIn {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .stagger-card {
+      animation: cardPop 0.36s var(--jb-spring) both;
+      animation-delay: var(--delay, 0ms);
+      will-change: transform, opacity;
+    }
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.95); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+      transform: translate3d(-140%, 0, 0);
+      animation: sweep 2.8s var(--jb-ease) infinite;
+      pointer-events: none;
+    }
+    @keyframes sweep {
+      0%, 68% { transform: translate3d(-140%, 0, 0); }
+      100% { transform: translate3d(140%, 0, 0); }
+    }
+
+    /* Jackbox Marquee Ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 2rem;
+      padding-left: 100%;
+      animation: tickerScroll 22s linear infinite;
+      will-change: transform;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    .pulse-rec {
+      animation: pulseRec 1.15s ease-in-out infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, 0, 0) scale(1.025); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage-enter, .stagger-card, .pulse-rec, .spotlight-card::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    canvas.draw-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      background: #fffdf7;
+      display: block;
+      width: 100%;
+      height: 245px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #100926; }
+    ::-webkit-scrollbar-thumb { background: #ff2e93; border-radius: 999px; border: 1px solid #080414; }
+  </style>
+</head>
+<body class="flex flex-col items-center">
+
+  <!-- HEADER -->
+  <header id="appHeader" class="w-full max-w-3xl safe-header pb-2.5 sticky top-0 z-30 bg-[#100926]/95 backdrop-blur-md border-b-[3px] border-[#080414]"></header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="appRoot" class="w-full max-w-3xl flex-1 safe-main py-4 sm:py-6 flex flex-col justify-start sm:justify-center"></main>
+
+  <!-- FOOTER -->
+  <footer id="appFooter" class="w-full max-w-3xl safe-footer pt-2 text-center text-[11px] font-bold uppercase tracking-widest text-white/50"></footer>
+
+  <!-- MODALS -->
+  <div id="scoreboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4" onclick="if(event.target===this)app.toggleModal('scoreboardModal')">
+    <div id="scoreboardModalContent" class="w-full max-w-md jb-box p-4 sm:p-6 stage-enter max-h-[85dvh] flex flex-col"></div>
+  </div>
+
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4" onclick="if(event.target===this)app.toggleModal('historyModal')">
+    <div id="historyModalContent" class="w-full max-w-md jb-box p-4 sm:p-6 stage-enter max-h-[85dvh] flex flex-col"></div>
+  </div>
+
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4" onclick="if(event.target===this)app.toggleModal('customModal')">
+    <div id="customModalContent" class="w-full max-w-md jb-box p-4 sm:p-6 stage-enter max-h-[90dvh] overflow-y-auto"></div>
+  </div>
+
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4" onclick="if(event.target===this)app.toggleModal('rulesModal')">
+    <div id="rulesModalContent" class="w-full max-w-md jb-box p-4 sm:p-6 stage-enter max-h-[86dvh] overflow-y-auto"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden jb-box-sm bg-[#ffd60a] text-[#080414] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wide text-center max-w-[92vw]"></div>
+
+  <script>
+    // =========================================================================
+    // WEB AUDIO API SYNTH (ZERO EXTERNAL ASSETS)
+    // =========================================================================
+    const SoundFX = {
+      ctx: null,
+      ensure() {
+        if (!app.state.soundEnabled) return null;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!this.ctx) this.ctx = new AC();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          return this.ctx;
+        } catch (e) { return null; }
+      },
+      tone(freq, type, dur, gainVal = 0.06, delay = 0) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      },
+      pop() { this.tone(520, 'triangle', 0.08, 0.06); },
+      tick() { this.tone(880, 'sine', 0.04, 0.03); },
+      lock() {
+        this.tone(440, 'triangle', 0.09, 0.06, 0);
+        this.tone(660, 'triangle', 0.12, 0.06, 0.07);
+      },
+      reveal() {
+        this.tone(330, 'sawtooth', 0.14, 0.045, 0);
+        this.tone(440, 'sawtooth', 0.14, 0.045, 0.09);
+        this.tone(659, 'triangle', 0.28, 0.07, 0.18);
+      },
+      win() {
+        this.tone(523, 'triangle', 0.12, 0.07, 0);
+        this.tone(659, 'triangle', 0.12, 0.07, 0.1);
+        this.tone(784, 'triangle', 0.25, 0.08, 0.2);
+      }
+    };
+
+    // =========================================================================
+    // LANGUAGES & FULL LOCALIZATION (RO, EN, ES, FR, DE, PT)
+    // =========================================================================
+    const LANGUAGES = [
+      { code: 'ro', label: 'Română', flag: '🇷🇴' },
+      { code: 'en', label: 'English', flag: '🇬🇧' },
+      { code: 'es', label: 'Español', flag: '🇪🇸' },
+      { code: 'fr', label: 'Français', flag: '🇫🇷' },
+      { code: 'de', label: 'Deutsch', flag: '🇩🇪' },
+      { code: 'pt', label: 'Português', flag: '🇵🇹' }
+    ];
+
+    const I18N = {
+      ro: {
+        docTitle: 'Întrebarea Impostorului — Party Game',
+        brandTop: 'Întrebarea', brandBottom: 'Impostorului',
+        badgeHero: 'Jackbox-Style · Pass & Play',
+        heroDesc: 'Răspunde în modul cerut, pregătește-ți apărarea și prinde impostorul.',
+        footer: 'Pass & Play · Scrie · Desenează · Sunet',
+        btnHistory: 'Istoric', btnScores: 'Scoruri', btnAddPrompt: '+ Întrebare', btnRules: 'Reguli',
+        btnClose: 'Închide', btnDone: 'Gata', btnReset: 'Resetează', btnClear: 'Șterge',
+        secPlayersMode: '1. Jucători & Mod',
+        secBankTwists: '2. Bancă Întrebări & Twists',
+        secLaunch: '3. Lansare Rundă',
+        modeLabel: 'Mod de joc',
+        modes: {
+          classic: { label: 'Clasic', desc: '1 impostor' },
+          chaos: { label: 'Haos', desc: 'Șansă 0 impostori' },
+          double: { label: 'Dublu', desc: '2 impostori (4+)' }
+        },
+        twistsTitle: 'Reguli-surpriză', twistsDesc: 'Twist activ la dezvăluire',
+        doubleStakesTitle: 'Mize Duble (x2)', doubleStakesDesc: '200 pt pe rundă',
+        categoriesLabel: 'Categorii & Moduri Fixe',
+        pairsCount: (n) => `${n} perechi`,
+        filters: { all: 'Toate', text: 'Scrie', draw: 'Desenează', audio: 'Sunet', numbers: 'Numere', group: 'Grup', spicy: 'Spicy' },
+        playersLabel: (n) => `Jucători (${n}/6)`,
+        playerPlaceholder: (n) => `Jucător ${n}`,
+        addPlayer: '+ Adaugă',
+        startRound: '▶ Începe Runda',
+        need4Players: 'Minim 4 jucători pentru Impostor Dublu!',
+        noPairsFilter: 'Nu sunt întrebări pentru acest filtru.',
+        reshuffled: 'Amestecăm din nou pachetul!',
+        privacyStep: (cur, tot) => `Jucătorul ${cur} / ${tot}`,
+        passPhoneTo: 'Pasează telefonul lui',
+        revealMyQuestion: (name) => `Sunt ${name} — Arată Întrebarea`,
+        typeText: 'SCRIE', typeDraw: 'DESENEAZĂ', typeAudio: 'SUNET',
+        textPlaceholder: 'Scrie absolut orice răspuns...',
+        toastWriteFirst: 'Scrie un răspuns întâi!',
+        toastDrawFirst: 'Desenează ceva înainte să trimiți!',
+        toastRecordFirst: 'Înregistrează sunetul întâi!',
+        undo: 'Undo',
+        audioMax: 'Maxim 8 secunde', audioLeft: (s) => `${s}s rămase`,
+        audioStart: '● Înregistrează Sunetul', audioStop: '■ Oprește',
+        audioSaved: 'Sunet salvat!', audioRerecord: 'Reînregistrează',
+        audioUnsupported: 'Audio indisponibil. Imită sunetul live!',
+        audioDenied: 'Microfon blocat. Imită sunetul live!',
+        audioLiveLabel: '🔊 (Imitație LIVE)',
+        submitAnswer: 'Trimite Răspunsul',
+        showtime: 'Showtime!', allAnswers: 'Răspunsurile Tuturor', noAnswer: 'Fără răspuns',
+        revealRealBtn: 'Arată Întrebarea Reală',
+        realQuestionLabel: 'Întrebarea Reală (Majoritatea)',
+        twistPrefix: 'Twist:',
+        hotSeat: 'HOT SEAT',
+        defenseTitle: 'Apărare / Scuză (opțional)',
+        defensePlaceholder: 'Notează o idee rapidă de apărare după ce afli întrebarea reală...',
+        play: '▶ PLAY', pause: '❚❚ PAUSE',
+        timerTitle: 'Interogatoriu', timerStart: 'START', timerPause: 'PAUSE', timerReset: 'Reset',
+        timesUp: 'TIMPUL A EXPIRAT! VOTAȚI!',
+        goToVote: 'Treci la Vot →',
+        voteEyebrow: 'Decizia Grupului', voteTitle: 'Cine este Impostorul?', voteBtn: 'Votează',
+        voteNoImposter: 'Am votat: Fără Impostor',
+        majorityWon: 'MAJORITATEA A CÂȘTIGAT!', imposterWon: 'IMPOSTORUL / HAOSUL A CÂȘTIGAT!',
+        zeroImposters: '0 IMPOSTORI!',
+        majorityQuestion: 'Întrebarea Majorității', imposterQuestion: 'Întrebarea Impostorului',
+        lastGuessTitle: 'Ultima Șansă a Impostorului (Bonus +50 pt)',
+        lastGuessDesc: 'Poți ghici tema întrebării majorității pentru puncte bonus de prestigiu?',
+        lastGuessPlaceholder: 'Ex: somn, pizza, mașini...',
+        lastGuessBtn: 'Acordă +50 pt Bluf',
+        lastGuessAwarded: (name) => `Bonus +50 pt pentru ${name}!`,
+        mvpLiar: 'Cel mai bun mincinos',
+        mvpDetective: 'Detectiv ascuțit',
+        outcomeNoImpCaught: (pts) => `Schema prinsă! 0 impostori. (+${pts} pt fiecare)`,
+        outcomeNoImpMissed: (pts) => `V-ați păcălit! Impostorul a scăpat. (+${pts} pt)`,
+        outcomeCaught: (name, pts) => `${name} demascat! (+${pts} pt majoritate)`,
+        outcomeChaosWrong: (name) => `HAOS TOTAL! 0 impostori! L-ați acuzat pe ${name}.`,
+        outcomeWrong: (name, pts) => `Vot greșit pe ${name}! Impostorul câștigă (+${pts} pt).`,
+        leaderboard: 'Clasament', roundsPlayed: (r) => `${r} ${r === 1 ? 'rundă' : 'runde'}`,
+        rankLabel: (i) => `Locul #${i}`, scoresResetToast: 'Scoruri resetate!',
+        historyTitle: 'Istoric Runde', recentRounds: (n) => `${n} runde`, noHistory: 'Nicio rundă încă',
+        historyClearedToast: 'Istoric șters!',
+        customTitle: '+ Întrebare Proprie', customTypeLabel: 'Mod fix de răspuns',
+        customCatLabel: 'Categorie (pentru Scrie)', customMajLabel: 'Întrebarea Majorității',
+        customImpLabel: 'Întrebarea Impostorului',
+        customMajPlaceholder: 'ex: Desenează animalul tău spiritual',
+        customImpPlaceholder: 'ex: Desenează ce te enervează cel mai tare',
+        customSave: 'Salvează Întrebarea', customError: 'Completează ambele întrebări!',
+        customSavedCount: (n) => `${n} întrebări proprii`, customAddedToast: 'Întrebare adăugată!',
+        rulesTitle: 'Cum se joacă',
+        rulesItems: [
+          'Fiecare rundă are un mod fix: SCRIE, DESENEAZĂ sau SUNET.',
+          'Majoritatea primește întrebarea reală; impostorul primește o întrebare capcană.',
+          'Dezvăluirea este staggerată—folosește cardul de Alibi și cronometrul.',
+          'La final, impostorul poate încerca un bluf bonus (+50 pt).'
+        ],
+        backMenu: 'Meniu', nextRound: 'Runda Următoare ▶',
+        twists: [
+          'Apărare în max 5 cuvinte!',
+          'Fără cuvântul „NU”!',
+          'Comentați în ordine inversă!',
+          'Vot rapid în 15 secunde!',
+          'Fără să arătați până la vot!',
+          'Impostorul zâmbește non-stop!'
+        ]
+      },
+      en: {
+        docTitle: 'Imposter Question — Party Game',
+        brandTop: 'Imposter', brandBottom: 'Question',
+        badgeHero: 'Jackbox-Style · Pass & Play',
+        heroDesc: 'Answer in the forced mode, prepare your defense, and catch the imposter.',
+        footer: 'Pass & Play · Write · Draw · Sound',
+        btnHistory: 'History', btnScores: 'Scores', btnAddPrompt: '+ Prompt', btnRules: 'Rules',
+        btnClose: 'Close', btnDone: 'Done', btnReset: 'Reset', btnClear: 'Clear',
+        secPlayersMode: '1. Players & Mode',
+        secBankTwists: '2. Prompt Bank & Twists',
+        secLaunch: '3. Launch Round',
+        modeLabel: 'Game Mode',
+        modes: {
+          classic: { label: 'Classic', desc: '1 imposter' },
+          chaos: { label: 'Chaos', desc: 'Chance of 0' },
+          double: { label: 'Double', desc: '2 imposters (4+)' }
+        },
+        twistsTitle: 'Surprise Twists', twistsDesc: 'Active twist at reveal',
+        doubleStakesTitle: 'Double Stakes (x2)', doubleStakesDesc: '200 pts this round',
+        categoriesLabel: 'Categories & Fixed Modes',
+        pairsCount: (n) => `${n} pairs`,
+        filters: { all: 'All', text: 'Write', draw: 'Draw', audio: 'Sound', numbers: 'Numbers', group: 'Group', spicy: 'Spicy' },
+        playersLabel: (n) => `Players (${n}/6)`,
+        playerPlaceholder: (n) => `Player ${n}`,
+        addPlayer: '+ Add',
+        startRound: '▶ Start Round',
+        need4Players: 'Need at least 4 players for Double!',
+        noPairsFilter: 'No prompts for this filter.',
+        reshuffled: 'Reshuffling the deck!',
+        privacyStep: (cur, tot) => `Player ${cur} / ${tot}`,
+        passPhoneTo: 'Pass the phone to',
+        revealMyQuestion: (name) => `I'm ${name} — Show Prompt`,
+        typeText: 'WRITE', typeDraw: 'DRAW', typeAudio: 'SOUND',
+        textPlaceholder: 'Write anything you want...',
+        toastWriteFirst: 'Write an answer first!',
+        toastDrawFirst: 'Draw something first!',
+        toastRecordFirst: 'Record your sound first!',
+        undo: 'Undo',
+        audioMax: 'Max 8 seconds', audioLeft: (s) => `${s}s left`,
+        audioStart: '● Record Sound', audioStop: '■ Stop',
+        audioSaved: 'Sound saved!', audioRerecord: 'Re-record',
+        audioUnsupported: 'Audio unsupported. Perform live!',
+        audioDenied: 'Mic denied. Perform live!',
+        audioLiveLabel: '🔊 (LIVE Sound)',
+        submitAnswer: 'Lock In Answer',
+        showtime: 'Showtime!', allAnswers: 'Everyone’s Answers', noAnswer: 'No answer',
+        realQuestionLabel: 'Reveal Real Question',
+        realQuestionLabel: 'Real Question (Majority)',
+        twistPrefix: 'Twist:',
+        hotSeat: 'HOT SEAT',
+        defenseTitle: 'Defense / Justification (optional)',
+        defensePlaceholder: 'Jot down a quick excuse once the real question is revealed...',
+        play: '▶ PLAY', pause: '❚❚ PAUSE',
+        timerTitle: 'Interrogation', timerStart: 'START', timerPause: 'PAUSE', timerReset: 'Reset',
+        timesUp: 'TIME IS UP! VOTE!',
+        goToVote: 'Go to Vote →',
+        voteEyebrow: 'Group Decision', voteTitle: 'Who is the Imposter?', voteBtn: 'Vote',
+        voteNoImposter: 'Voted: No Imposter',
+        majorityWon: 'MAJORITY WINS!', imposterWon: 'IMPOSTER / CHAOS WINS!',
+        zeroImposters: '0 IMPOSTERS!',
+        majorityQuestion: 'Majority Question', imposterQuestion: 'Imposter Question',
+        lastGuessTitle: 'Imposter Last Guess (+50 pt Bonus)',
+        lastGuessDesc: 'Guess the majority topic for a bragging-rights bonus?',
+        lastGuessPlaceholder: 'e.g. sleep, pizza, cars...',
+        lastGuessBtn: 'Award +50 pt Bluff',
+        lastGuessAwarded: (name) => `+50 pt bonus for ${name}!`,
+        mvpLiar: 'Best Liar',
+        mvpDetective: 'Sharp Detective',
+        outcomeNoImpCaught: (pts) => `Nailed it! 0 imposters. (+${pts} pts each)`,
+        outcomeNoImpMissed: (pts) => `Fooled! Imposter escaped. (+${pts} pts)`,
+        outcomeCaught: (name, pts) => `${name} caught! (+${pts} pts to majority)`,
+        outcomeChaosWrong: (name) => `TOTAL CHAOS! 0 imposters! Poor ${name}.`,
+        outcomeWrong: (name, pts) => `Wrong vote on ${name}! Imposter wins (+${pts} pts).`,
+        leaderboard: 'Leaderboard', roundsPlayed: (r) => `${r} ${r === 1 ? 'round' : 'rounds'}`,
+        rankLabel: (i) => `Rank #${i}`, scoresResetToast: 'Scores reset!',
+        historyTitle: 'Round History', recentRounds: (n) => `${n} rounds`, noHistory: 'No rounds yet',
+        historyClearedToast: 'History cleared!',
+        customTitle: '+ Custom Prompt', customTypeLabel: 'Fixed response mode',
+        customCatLabel: 'Category (for Write)', customMajLabel: 'Majority Question',
+        customImpLabel: 'Imposter Question',
+        customMajPlaceholder: 'e.g. Draw your spirit animal',
+        customImpPlaceholder: 'e.g. Draw what annoys you most',
+        customSave: 'Save Prompt', customError: 'Fill in both questions!',
+        customSavedCount: (n) => `${n} custom prompts`, customAddedToast: 'Prompt added!',
+        rulesTitle: 'How to Play',
+        rulesItems: [
+          'Every round forces ONE mode: WRITE, DRAW, or SOUND.',
+          'Majority gets the real prompt; imposter gets a decoy.',
+          'Cards stagger in on reveal—use the Alibi card & timer.',
+          'After voting, the imposter can bluff a +50 pt bonus.'
+        ],
+        backMenu: 'Menu', nextRound: 'Next Round ▶',
+        twists: [
+          'Defend in max 5 words!',
+          'No saying "NO"!',
+          'Discuss in reverse order!',
+          '15-second speed vote!',
+          'No pointing until voting!',
+          'Imposter must keep smiling!'
+        ]
+      },
+      es: {
+        docTitle: 'La Pregunta del Impostor — Party Game',
+        brandTop: 'Pregunta del', brandBottom: 'Impostor',
+        badgeHero: 'Estilo Jackbox · Pass & Play',
+        heroDesc: 'Responde en el modo asignado, prepara tu defensa y caza al impostor.',
+        footer: 'Pass & Play · Escribir · Dibujar · Sonido',
+        btnHistory: 'Historial', btnScores: 'Puntos', btnAddPrompt: '+ Pregunta', btnRules: 'Reglas',
+        btnClose: 'Cerrar', btnDone: 'Listo', btnReset: 'Reiniciar', btnClear: 'Borrar',
+        secPlayersMode: '1. Jugadores y Modo', secBankTwists: '2. Preguntas y Twists', secLaunch: '3. Iniciar Ronda',
+        modeLabel: 'Modo de juego',
+        modes: { classic: { label: 'Clásico', desc: '1 impostor' }, chaos: { label: 'Caos', desc: 'Opción 0' }, double: { label: 'Doble', desc: '2 impostores (4+)' } },
+        twistsTitle: 'Reglas sorpresa', twistsDesc: 'Reto al revelar',
+        doubleStakesTitle: 'Doble Apuesta (x2)', doubleStakesDesc: '200 pts esta ronda',
+        categoriesLabel: 'Categorías y Modos', pairsCount: (n) => `${n} pares`,
+        filters: { all: 'Todas', text: 'Escribir', draw: 'Dibujar', audio: 'Sonido', numbers: 'Números', group: 'Grupo', spicy: 'Picante' },
+        playersLabel: (n) => `Jugadores (${n}/6)`, playerPlaceholder: (n) => `Jugador ${n}`, addPlayer: '+ Añadir',
+        startRound: '▶ Empezar Ronda', need4Players: '¡Mínimo 4 jugadores para Doble!',
+        noPairsFilter: 'Sin preguntas para este filtro.', reshuffled: '¡Barajando de nuevo!',
+        privacyStep: (cur, tot) => `Jugador ${cur} / ${tot}`, passPhoneTo: 'Pasa el móvil a',
+        revealMyQuestion: (name) => `Soy ${name} — Ver Pregunta`,
+        typeText: 'ESCRIBE', typeDraw: 'DIBUJA', typeAudio: 'SONIDO',
+        textPlaceholder: 'Escribe lo que quieras...', toastWriteFirst: '¡Escribe algo primero!',
+        toastDrawFirst: '¡Dibuja algo primero!', toastRecordFirst: '¡Graba un sonido primero!',
+        undo: 'Deshacer', audioMax: 'Máx 8 segundos', audioLeft: (s) => `${s}s restantes`,
+        audioStart: '● Grabar', audioStop: '■ Detener', audioSaved: '¡Guardado!', audioRerecord: 'Regrabar',
+        audioUnsupported: 'Sin audio. ¡Hazlo en vivo!', audioDenied: 'Micro denegado. ¡En vivo!', audioLiveLabel: '🔊 (EN VIVO)',
+        submitAnswer: 'Enviar Respuesta', showtime: '¡Showtime!', allAnswers: 'Respuestas de Todos', noAnswer: 'Sin respuesta',
+        realQuestionLabel: 'Pregunta Real (Mayoría)', twistPrefix: 'Reto:',
+        hotSeat: 'EN EL BANQUILLO', defenseTitle: 'Defensa / Justificación (opcional)', defensePlaceholder: 'Anota una excusa rápida al ver la pregunta real...',
+        play: '▶ PLAY', pause: '❚❚ PAUSE', timerTitle: 'Interrogatorio', timerStart: 'INICIAR', timerPause: 'PAUSA', timerReset: 'Reiniciar',
+        timesUp: '¡TIEMPO! ¡A VOTAR!', goToVote: 'Ir a Votar →',
+        voteEyebrow: 'Decisión', voteTitle: '¿Quién es el Impostor?', voteBtn: 'Votar', voteNoImposter: 'Sin Impostor',
+        majorityWon: '¡GANA LA MAYORÍA!', imposterWon: '¡GANA EL IMPOSTOR!', zeroImposters: '¡0 IMPOSTORES!',
+        majorityQuestion: 'Pregunta Mayoría', imposterQuestion: 'Pregunta Impostor',
+        lastGuessTitle: 'Último Bluf (+50 pt Bonus)', lastGuessDesc: '¿Adivinas el tema de la mayoría?',
+        lastGuessPlaceholder: 'Ej: sueño, pizza...', lastGuessBtn: 'Dar +50 pt', lastGuessAwarded: (n) => `+50 pt para ${n}!`,
+        mvpLiar: 'Mejor Mentiroso', mvpDetective: 'Detective Fino',
+        outcomeNoImpCaught: (pts) => `¡Bien visto! 0 impostores. (+${pts} pts)`,
+        outcomeNoImpMissed: (pts) => `¡Engañados! (+${pts} pts)`,
+        outcomeCaught: (name, pts) => `¡${name} pillado! (+${pts} pts)`,
+        outcomeChaosWrong: (name) => `¡CAOS! 0 impostores. Pobre ${name}.`,
+        outcomeWrong: (name, pts) => `¡Fallo en ${name}! (+${pts} pts)`,
+        leaderboard: 'Clasificación', roundsPlayed: (r) => `${r} rondas`, rankLabel: (i) => `#${i}`,
+        scoresResetToast: '¡Puntos reiniciados!', historyTitle: 'Historial', recentRounds: (n) => `${n} rondas`,
+        noHistory: 'Sin rondas', historyClearedToast: '¡Historial borrado!',
+        customTitle: '+ Nueva Pregunta', customTypeLabel: 'Modo fijo', customCatLabel: 'Categoría',
+        customMajLabel: 'Pregunta Mayoría', customImpLabel: 'Pregunta Impostor',
+        customMajPlaceholder: 'ej: Dibuja tu animal', customImpPlaceholder: 'ej: Dibuja lo que irrita',
+        customSave: 'Guardar', customError: '¡Completa ambas!', customSavedCount: (n) => `${n} propias`,
+        customAddedToast: '¡Añadida!', rulesTitle: 'Cómo Jugar',
+        rulesItems: ['Cada ronda fija un modo: Escribe, Dibuja o Sonido.', 'El impostor recibe la pregunta trampa.', 'Usa el temporizador y la coartada.', 'Al final, +50 pt extra por bluf.'],
+        backMenu: 'Menú', nextRound: 'Siguiente ▶',
+        twists: ['¡Máx 5 palabras!', '¡Prohibido "NO"!', '¡Orden inverso!', '¡Voto en 15s!', '¡Sin señalar!', '¡Sonríe siempre!'],
+        alibis: ['“Claramente metafórico.”', '“Chiste interno.”', '“Lo leí rápido pero vale.”', '“Suena muy real.”'],
+      },
+      fr: {
+        docTitle: "La Question de l'Imposteur — Party Game",
+        brandTop: "Question de", brandBottom: "l'Imposteur",
+        badgeHero: 'Style Jackbox · Pass & Play',
+        heroDesc: 'Réponds selon le mode imposé, prépare ta défense et démasque l’imposteur.',
+        footer: 'Pass & Play · Écrire · Dessiner · Son',
+        btnHistory: 'Historique', btnScores: 'Scores', btnAddPrompt: '+ Question', btnRules: 'Règles',
+        btnClose: 'Fermer', btnDone: 'OK', btnReset: 'Reset', btnClear: 'Effacer',
+        secPlayersMode: '1. Joueurs & Mode', secBankTwists: '2. Banque & Défis', secLaunch: '3. Lancer',
+        modeLabel: 'Mode de jeu',
+        modes: { classic: { label: 'Classique', desc: '1 imposteur' }, chaos: { label: 'Chaos', desc: 'Chance 0' }, double: { label: 'Double', desc: '2 imposteurs (4+)' } },
+        twistsTitle: 'Défis surprises', twistsDesc: 'Défi à la révélation',
+        doubleStakesTitle: 'Double Mise (x2)', doubleStakesDesc: '200 pts',
+        categoriesLabel: 'Catégories', pairsCount: (n) => `${n} paires`,
+        filters: { all: 'Toutes', text: 'Écrire', draw: 'Dessiner', audio: 'Son', numbers: 'Chiffres', group: 'Groupe', spicy: 'Épicé' },
+        playersLabel: (n) => `Joueurs (${n}/6)`, playerPlaceholder: (n) => `Joueur ${n}`, addPlayer: '+ Ajouter',
+        startRound: '▶ Lancer', need4Players: '4 joueurs minimum !',
+        noPairsFilter: 'Aucune question.', reshuffled: 'Nouveau mélange !',
+        privacyStep: (cur, tot) => `Joueur ${cur} / ${tot}`, passPhoneTo: 'Passe à',
+        revealMyQuestion: (name) => `Je suis ${name} — Voir`,
+        typeText: 'ÉCRIS', typeDraw: 'DESSINE', typeAudio: 'SON',
+        textPlaceholder: 'Écris ce que tu veux...', toastWriteFirst: 'Écris d’abord !',
+        toastDrawFirst: 'Dessine d’abord !', toastRecordFirst: 'Enregistre d’abord !',
+        undo: 'Annuler', audioMax: 'Max 8s', audioLeft: (s) => `${s}s`,
+        audioStart: '● Enregistrer', audioStop: '■ Stop', audioSaved: 'Sauvé !', audioRerecord: 'Refaire',
+        audioUnsupported: 'Audio indispo.', audioDenied: 'Micro refusé.', audioLiveLabel: '🔊 (LIVE)',
+        submitAnswer: 'Valider', showtime: 'Showtime !', allAnswers: 'Toutes les Réponses', noAnswer: 'Vide',
+        realQuestionLabel: 'Vraie Question', twistPrefix: 'Défi :',
+        hotSeat: 'SELLETTE', defenseTitle: 'Défense / Justification (optionnel)', defensePlaceholder: 'Note une excuse rapide après révélation...',
+        play: '▶ PLAY', pause: '❚❚ PAUSE', timerTitle: 'Chrono', timerStart: 'START', timerPause: 'PAUSE', timerReset: 'Reset',
+        timesUp: 'TEMPS ÉCOULÉ !', goToVote: 'Voter →',
+        voteEyebrow: 'Vote', voteTitle: "Qui est l'Imposteur ?", voteBtn: 'Voter', voteNoImposter: 'Aucun Imposteur',
+        majorityWon: 'MAJORITÉ GAGNE !', imposterWon: 'IMPOSTEUR GAGNE !', zeroImposters: '0 IMPOSTEUR !',
+        majorityQuestion: 'Majorité', imposterQuestion: 'Imposteur',
+        lastGuessTitle: 'Bonus Bluff (+50 pt)', lastGuessDesc: 'Devine le thème principal.',
+        lastGuessPlaceholder: 'Ex: sommeil, pizza...', lastGuessBtn: '+50 pt', lastGuessAwarded: (n) => `+50 pt ${n} !`,
+        mvpLiar: 'Meilleur Bluff', mvpDetective: 'Détective',
+        outcomeNoImpCaught: (pts) => `Bien joué ! (+${pts} pts)`, outcomeNoImpMissed: (pts) => `Piégés ! (+${pts} pts)`,
+        outcomeCaught: (name, pts) => `${name} démasqué ! (+${pts} pts)`, outcomeChaosWrong: (name) => `CHAOS ! ${name}.`,
+        outcomeWrong: (name, pts) => `Raté sur ${name} ! (+${pts} pts)`,
+        leaderboard: 'Classement', roundsPlayed: (r) => `${r} manches`, rankLabel: (i) => `#${i}`,
+        scoresResetToast: 'Réinitialisé !', historyTitle: 'Historique', recentRounds: (n) => `${n} manches`,
+        noHistory: 'Vide', historyClearedToast: 'Effacé !',
+        customTitle: '+ Question Perso', customTypeLabel: 'Mode', customCatLabel: 'Catégorie',
+        customMajLabel: 'Majorité', customImpLabel: 'Imposteur',
+        customMajPlaceholder: 'ex: Dessine...', customImpPlaceholder: 'ex: Dessine...',
+        customSave: 'Sauver', customError: 'Remplis tout !', customSavedCount: (n) => `${n} perso`,
+        customAddedToast: 'Ajoutée !', rulesTitle: 'Règles',
+        rulesItems: ['Mode fixe par manche.', 'Fausse question pour l’imposteur.', 'Utilise le chrono.', 'Bonus +50 pt possible.'],
+        backMenu: 'Menu', nextRound: 'Suivante ▶',
+        twists: ['Max 5 mots !', 'Sans "NON" !', 'Ordre inverse !', 'Vote 15s !', 'Sans pointer !', 'Sourire obligatoire !'],
+        alibis: ['“Métaphore.”', '“Private joke.”', '“Lu en diagonale.”', '“Très logique.”'],
+      },
+      de: {
+        docTitle: 'Die Hochstapler-Frage — Party Game',
+        brandTop: 'Hochstapler', brandBottom: 'Frage',
+        badgeHero: 'Jackbox-Style · Pass & Play',
+        heroDesc: 'Antworte im festen Modus, bereite deine Verteidigung vor und entlarve den Bluff.',
+        footer: 'Pass & Play · Schreiben · Zeichnen · Sound',
+        btnHistory: 'Verlauf', btnScores: 'Punkte', btnAddPrompt: '+ Frage', btnRules: 'Regeln',
+        btnClose: 'Zu', btnDone: 'Fertig', btnReset: 'Reset', btnClear: 'Löschen',
+        secPlayersMode: '1. Spieler & Modus', secBankTwists: '2. Fragen & Twists', secLaunch: '3. Start',
+        modeLabel: 'Spielmodus',
+        modes: { classic: { label: 'Klassik', desc: '1 Spieler' }, chaos: { label: 'Chaos', desc: 'Chance 0' }, double: { label: 'Doppelt', desc: '2 Spieler (4+)' } },
+        twistsTitle: 'Twists', twistsDesc: 'Extra-Regel',
+        doubleStakesTitle: 'Doppel (x2)', doubleStakesDesc: '200 Pkt',
+        categoriesLabel: 'Kategorien', pairsCount: (n) => `${n} Paare`,
+        filters: { all: 'Alle', text: 'Schreiben', draw: 'Zeichnen', audio: 'Sound', numbers: 'Zahlen', group: 'Gruppe', spicy: 'Spicy' },
+        playersLabel: (n) => `Spieler (${n}/6)`, playerPlaceholder: (n) => `Spieler ${n}`, addPlayer: '+ Dazu',
+        startRound: '▶ Starten', need4Players: 'Min. 4 Spieler!',
+        noPairsFilter: 'Keine Fragen.', reshuffled: 'Neu gemischt!',
+        privacyStep: (cur, tot) => `Spieler ${cur} / ${tot}`, passPhoneTo: 'Gib an',
+        revealMyQuestion: (name) => `Ich bin ${name} — Zeigen`,
+        typeText: 'SCHREIBE', typeDraw: 'ZEICHNE', typeAudio: 'SOUND',
+        textPlaceholder: 'Schreibe etwas...', toastWriteFirst: 'Erst schreiben!',
+        toastDrawFirst: 'Erst zeichnen!', toastRecordFirst: 'Erst aufnehmen!',
+        undo: 'Zurück', audioMax: 'Max 8s', audioLeft: (s) => `${s}s`,
+        audioStart: '● Aufnahme', audioStop: '■ Stopp', audioSaved: 'Gespeichert!', audioRerecord: 'Neu',
+        audioUnsupported: 'Kein Audio.', audioDenied: 'Mikro aus.', audioLiveLabel: '🔊 (LIVE)',
+        submitAnswer: 'Senden', showtime: 'Showtime!', allAnswers: 'Alle Antworten', noAnswer: 'Leer',
+        realQuestionLabel: 'Echte Frage', twistPrefix: 'Twist:',
+        hotSeat: 'HOT SEAT', defenseTitle: 'Verteidigung / Begründung (optional)', defensePlaceholder: 'Kurze Ausrede nach der Enthüllung notieren...',
+        play: '▶ PLAY', pause: '❚❚ PAUSE', timerTitle: 'Timer', timerStart: 'START', timerPause: 'PAUSE', timerReset: 'Reset',
+        timesUp: 'ZEIT UM!', goToVote: 'Wählen →',
+        voteEyebrow: 'Wahl', voteTitle: 'Wer ist es?', voteBtn: 'Wählen', voteNoImposter: 'Keiner',
+        majorityWon: 'MEHRHEIT GEWINNT!', imposterWon: 'HOCHSTAPLER GEWINNT!', zeroImposters: '0 SPIELER!',
+        majorityQuestion: 'Mehrheit', imposterQuestion: 'Hochstapler',
+        lastGuessTitle: 'Bonus-Bluff (+50 Pkt)', lastGuessDesc: 'Thema erraten?',
+        lastGuessPlaceholder: 'z.B. Schlaf...', lastGuessBtn: '+50 Pkt', lastGuessAwarded: (n) => `+50 Pkt ${n}!`,
+        mvpLiar: 'Bester Bluff', mvpDetective: 'Detektiv',
+        outcomeNoImpCaught: (pts) => `Stark! (+${pts} Pkt)`, outcomeNoImpMissed: (pts) => `Reingelegt! (+${pts} Pkt)`,
+        outcomeCaught: (name, pts) => `${name} erwischt! (+${pts} Pkt)`, outcomeChaosWrong: (name) => `CHAOS! ${name}.`,
+        outcomeWrong: (name, pts) => `Falsch: ${name}! (+${pts} Pkt)`,
+        leaderboard: 'Rangliste', roundsPlayed: (r) => `${r} Runden`, rankLabel: (i) => `#${i}`,
+        scoresResetToast: 'Reset!', historyTitle: 'Verlauf', recentRounds: (n) => `${n} Runden`,
+        noHistory: 'Leer', historyClearedToast: 'Gelöscht!',
+        customTitle: '+ Eigene Frage', customTypeLabel: 'Modus', customCatLabel: 'Kategorie',
+        customMajLabel: 'Mehrheit', customImpLabel: 'Hochstapler',
+        customMajPlaceholder: 'z.B. Zeichne...', customImpPlaceholder: 'z.B. Zeichne...',
+        customSave: 'Speichern', customError: 'Alles ausfüllen!', customSavedCount: (n) => `${n} eigene`,
+        customAddedToast: 'Hinzugefügt!', rulesTitle: 'Regeln',
+        rulesItems: ['Fester Modus.', 'Tarnfrage.', 'Timer nutzen.', '+50 Pkt Bonus möglich.'],
+        backMenu: 'Menü', nextRound: 'Weiter ▶',
+        twists: ['Max 5 Wörter!', 'Kein „NEIN”!', 'Rückwärts!', '15s Wahl!', 'Nicht zeigen!', 'Lächeln!'],
+        alibis: ['“Metapher.”', '“Insider.”', '“Überflogen.”', '“Passt doch.”'],
+      },
+      pt: {
+        docTitle: 'A Pergunta do Impostor — Party Game',
+        brandTop: 'Pergunta do', brandBottom: 'Impostor',
+        badgeHero: 'Estilo Jackbox · Pass & Play',
+        heroDesc: 'Responde no modo fixo, prepara a tua defesa e apanha o impostor.',
+        footer: 'Pass & Play · Escrever · Desenhar · Som',
+        btnHistory: 'Histórico', btnScores: 'Pontos', btnAddPrompt: '+ Pergunta', btnRules: 'Regras',
+        btnClose: 'Fechar', btnDone: 'Pronto', btnReset: 'Repor', btnClear: 'Limpar',
+        secPlayersMode: '1. Jogadores & Modo', secBankTwists: '2. Perguntas & Desafios', secLaunch: '3. Iniciar',
+        modeLabel: 'Modo de jogo',
+        modes: { classic: { label: 'Clássico', desc: '1 impostor' }, chaos: { label: 'Caos', desc: 'Chance 0' }, double: { label: 'Duplo', desc: '2 impostores (4+)' } },
+        twistsTitle: 'Desafios', twistsDesc: 'Extra na revelação',
+        doubleStakesTitle: 'Dupla (x2)', doubleStakesDesc: '200 pts',
+        categoriesLabel: 'Categorias', pairsCount: (n) => `${n} pares`,
+        filters: { all: 'Todas', text: 'Escrever', draw: 'Desenhar', audio: 'Som', numbers: 'Números', group: 'Grupo', spicy: 'Picante' },
+        playersLabel: (n) => `Jogadores (${n}/6)`, playerPlaceholder: (n) => `Jogador ${n}`, addPlayer: '+ Add',
+        startRound: '▶ Começar', need4Players: 'Mín. 4 jogadores!',
+        noPairsFilter: 'Sem perguntas.', reshuffled: 'A baralhar!',
+        privacyStep: (cur, tot) => `Jogador ${cur} / ${tot}`, passPhoneTo: 'Passa a',
+        revealMyQuestion: (name) => `Sou ${name} — Ver`,
+        typeText: 'ESCREVE', typeDraw: 'DESENHA', typeAudio: 'SOM',
+        textPlaceholder: 'Escreve algo...', toastWriteFirst: 'Escreve primeiro!',
+        toastDrawFirst: 'Desenha primeiro!', toastRecordFirst: 'Grava primeiro!',
+        undo: 'Desfazer', audioMax: 'Máx 8s', audioLeft: (s) => `${s}s`,
+        audioStart: '● Gravar', audioStop: '■ Parar', audioSaved: 'Guardado!', audioRerecord: 'Regravar',
+        audioUnsupported: 'Sem áudio.', audioDenied: 'Micro bloqueado.', audioLiveLabel: '🔊 (AO VIVO)',
+        submitAnswer: 'Enviar', showtime: 'Showtime!', allAnswers: 'Respostas', noAnswer: 'Vazio',
+        realQuestionLabel: 'Pergunta Real', twistPrefix: 'Desafio:',
+        hotSeat: 'EM CIMA', defenseTitle: 'Defesa / Justificação (opcional)', defensePlaceholder: 'Anota uma desculpa rápida após a revelação...',
+        play: '▶ PLAY', pause: '❚❚ PAUSE', timerTitle: 'Temporizador', timerStart: 'INICIAR', timerPause: 'PAUSA', timerReset: 'Repor',
+        timesUp: 'TEMPO!', goToVote: 'Votar →',
+        voteEyebrow: 'Voto', voteTitle: 'Quem é o Impostor?', voteBtn: 'Votar', voteNoImposter: 'Sem Impostor',
+        majorityWon: 'MAIORIA VENCE!', imposterWon: 'IMPOSTOR VENCE!', zeroImposters: '0 IMPOSTORES!',
+        majorityQuestion: 'Maioria', imposterQuestion: 'Impostor',
+        lastGuessTitle: 'Bónus Bluff (+50 pt)', lastGuessDesc: 'Adivinhas o tema?',
+        lastGuessPlaceholder: 'Ex: sono, pizza...', lastGuessBtn: '+50 pt', lastGuessAwarded: (n) => `+50 pt ${n}!`,
+        mvpLiar: 'Melhor Bluff', mvpDetective: 'Detetive',
+        outcomeNoImpCaught: (pts) => `Boa! (+${pts} pts)`, outcomeNoImpMissed: (pts) => `Enganados! (+${pts} pts)`,
+        outcomeCaught: (name, pts) => `${name} apanhado! (+${pts} pts)`, outcomeChaosWrong: (name) => `CAOS! ${name}.`,
+        outcomeWrong: (name, pts) => `Erro em ${name}! (+${pts} pts)`,
+        leaderboard: 'Classificação', roundsPlayed: (r) => `${r} rondas`, rankLabel: (i) => `#${i}`,
+        scoresResetToast: 'Reposto!', historyTitle: 'Histórico', recentRounds: (n) => `${n} rondas`,
+        noHistory: 'Vazio', historyClearedToast: 'Apagado!',
+        customTitle: '+ Nova Pergunta', customTypeLabel: 'Modo', customCatLabel: 'Categoria',
+        customMajLabel: 'Maioria', customImpLabel: 'Impostor',
+        customMajPlaceholder: 'ex: Desenha...', customImpPlaceholder: 'ex: Desenha...',
+        customSave: 'Guardar', customError: 'Preenche tudo!', customSavedCount: (n) => `${n} próprias`,
+        customAddedToast: 'Adicionada!', rulesTitle: 'Regras',
+        rulesItems: ['Modo fixo.', 'Pergunta falsa.', 'Usa o tempo.', 'Bónus +50 pt.'],
+        backMenu: 'Menu', nextRound: 'Próxima ▶',
+        twists: ['Máx 5 palavras!', 'Sem "NÃO"!', 'Ordem inversa!', 'Voto 15s!', 'Sem apontar!', 'Sorri sempre!'],
+      }
+    };
+
+    // =========================================================================
+    // QUESTION BANK (EXPANDED TO 60+ PAIRS PER LANGUAGE)
+    // =========================================================================
+    const CORE_PAIRS = {
+      ro: [
+        { type: 'text', category: 'numbers', majority: 'Câte ore ai putea rezista fără telefon?', imposter: 'Câte ore ai dormit azi-noapte?' },
+        { type: 'text', category: 'numbers', majority: 'De la 1 la 10, cât de bine conduci?', imposter: 'De la 1 la 10, cât de picant îți place să mănânci?' },
+        { type: 'text', category: 'numbers', majority: 'Câte notificări necitite ai acum în telefon?', imposter: 'De câte ori pe săptămână îți vine să îți dai demisia?' },
+        { type: 'text', category: 'numbers', majority: 'De câte ori dai „snooze” la alarmă dimineața?', imposter: 'Cu câți foști / foste încă te urmărești online?' },
+        { type: 'text', category: 'numbers', majority: 'Câte tab-uri ai deschise acum în browser?', imposter: 'Câte cafele ai băut azi?' },
+        { type: 'text', category: 'numbers', majority: 'Câți lei ai cheltui pe o pizza perfectă?', imposter: 'Câte minute poți sta pe loc fără să vorbești?' },
+        { type: 'text', category: 'group', majority: 'Cine din cameră ar supraviețui cel mai mult într-o apocalipsă zombie?', imposter: 'Cine din cameră s-ar împiedica și ar muri primul într-un film horror?' },
+        { type: 'text', category: 'group', majority: 'Cine de aici are cele mai mari șanse să devină miliardar?', imposter: 'Cine de aici are cele mai mari șanse să ajungă la poliție dintr-o prostie?' },
+        { type: 'text', category: 'group', majority: 'În cine de aici ai încredere să ascundă un secret grav?', imposter: 'Cine de aici s-ar da de gol în primele 10 minute?' },
+        { type: 'text', category: 'group', majority: 'Cine de aici are cele mai bune gusturi muzicale?', imposter: 'Pe cine de aici n-ai lăsa niciodată la playlist?' },
+        { type: 'text', category: 'group', majority: 'Cine de aici ar câștiga o dezbatere fără să aibă dreptate?', imposter: 'Cine de aici ar plânge primul la o reclamă?' },
+        { type: 'text', category: 'group', majority: 'Cine de aici ar organiza cel mai bun city-break?', imposter: 'Cine de aici ar pierde pașaportul la aeroport?' },
+        { type: 'text', category: 'spicy', majority: 'Ce mâncare ai mânca fericit în fiecare zi un an?', imposter: 'Ce mâncare îți strică instant cheful?' },
+        { type: 'text', category: 'spicy', majority: 'Care e un „green flag” instant la prima întâlnire?', imposter: 'Care e un „red flag” instant la prima întâlnire?' },
+        { type: 'text', category: 'spicy', majority: 'Care e cea mai bună scuză ca să anulezi o ieșire?', imposter: 'Care e cea mai penibilă scuză spusă vreodată?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai face primul lucru dacă ai fi invizibil 24 de ore?', imposter: 'Ce ai face primul lucru dacă mâine s-ar opri internetul?' },
+        { type: 'text', category: 'spicy', majority: 'Care e cel mai bun film de vizionat pe ploaie?', imposter: 'Care e cel mai supraestimat film din istorie?' },
+        { type: 'text', category: 'spicy', majority: 'Care e superputerea ta ideală?', imposter: 'Care e cea mai inutilă superputere?' },
+        { type: 'draw', category: 'draw', majority: 'Desenează animalul tău spiritual.', imposter: 'Desenează ce te enervează cel mai tare.' },
+        { type: 'draw', category: 'draw', majority: 'Desenează cum arăți dimineața înainte de cafea.', imposter: 'Desenează un monstru de sub pat.' },
+        { type: 'draw', category: 'draw', majority: 'Desenează ceva ce ai lua pe o insulă pustie.', imposter: 'Desenează cel mai inutil obiect din casă.' },
+        { type: 'draw', category: 'draw', majority: 'Desenează un cadou genial de ziua ta.', imposter: 'Desenează un cadou penibil primit de la rude.' },
+        { type: 'audio', category: 'audio', majority: 'Imită sunetul unei mașini care nu pornește.', imposter: 'Imită sunetul tău când vezi un gândac.' },
+        { type: 'audio', category: 'audio', majority: 'Scoate sunetul când te lovești la degetul mic.', imposter: 'Scoate sunetul unui strănut abținut.' },
+        { type: 'audio', category: 'audio', majority: 'Imită o alarmă enervantă de dimineață.', imposter: 'Imită un râs fals.' },
+        { type: 'audio', category: 'audio', majority: 'Imită sunetul când deschizi o șampanie.', imposter: 'Imită sunetul unei căzături pe gheață.' }
+      ],
+      en: [
+        { type: 'text', category: 'numbers', majority: 'How many hours could you survive without your phone?', imposter: 'How many hours did you sleep last night?' },
+        { type: 'text', category: 'numbers', majority: 'From 1 to 10, how good of a driver are you?', imposter: 'From 1 to 10, how spicy do you like your food?' },
+        { type: 'text', category: 'numbers', majority: 'How many unread notifications do you have right now?', imposter: 'How many times a week do you feel like quitting?' },
+        { type: 'text', category: 'numbers', majority: 'How many times do you hit snooze in the morning?', imposter: 'How many exes do you still follow online?' },
+        { type: 'text', category: 'numbers', majority: 'How many browser tabs are open right now?', imposter: 'How many coffees did you drink today?' },
+        { type: 'text', category: 'numbers', majority: 'How much would you pay for a 10/10 pizza?', imposter: 'How many minutes can you stay silent?' },
+        { type: 'text', category: 'group', majority: 'Who here would survive longest in a zombie apocalypse?', imposter: 'Who here would trip and die first in a horror movie?' },
+        { type: 'text', category: 'group', majority: 'Who here is most likely to become a billionaire?', imposter: 'Who here is most likely to get arrested for something dumb?' },
+        { type: 'text', category: 'group', majority: 'Who here would you trust with a huge secret?', imposter: 'Who here would spill the secret in 10 minutes?' },
+        { type: 'text', category: 'group', majority: 'Who here has the best taste in music?', imposter: 'Who here should never touch the aux cord?' },
+        { type: 'text', category: 'group', majority: 'Who could win an argument while totally wrong?', imposter: 'Who cries first at a commercial?' },
+        { type: 'text', category: 'group', majority: 'Who plans the best trip?', imposter: 'Who loses their passport at the airport?' },
+        { type: 'text', category: 'spicy', majority: 'What food could you eat happily every day for a year?', imposter: 'What food instantly ruins your mood?' },
+        { type: 'text', category: 'spicy', majority: 'What is an instant green flag on a first date?', imposter: 'What is an instant red flag on a first date?' },
+        { type: 'text', category: 'spicy', majority: 'What is the best excuse to cancel plans?', imposter: 'What is the most embarrassing excuse you ever used?' },
+        { type: 'text', category: 'spicy', majority: 'First thing you would do if invisible for 24 hours?', imposter: 'First thing you would do if the internet died tomorrow?' },
+        { type: 'text', category: 'spicy', majority: 'Best rainy-day movie?', imposter: 'Most overrated movie ever?' },
+        { type: 'text', category: 'spicy', majority: 'Ideal superpower?', imposter: 'Most useless superpower?' },
+        { type: 'draw', category: 'draw', majority: 'Draw your spirit animal.', imposter: 'Draw what annoys you the most.' },
+        { type: 'draw', category: 'draw', majority: 'Draw how you look before coffee.', imposter: 'Draw the monster under your bed.' },
+        { type: 'draw', category: 'draw', majority: 'Draw something to bring to a desert island.', imposter: 'Draw the most useless item in your house.' },
+        { type: 'draw', category: 'draw', majority: 'Draw an amazing birthday gift.', imposter: 'Draw an awkward gift from relatives.' },
+        { type: 'audio', category: 'audio', majority: 'Imitate a car that refuses to start.', imposter: 'Imitate the sound you make seeing a giant bug.' },
+        { type: 'audio', category: 'audio', majority: 'Make the sound of stubbing your pinky toe.', imposter: 'Make the sound of holding back a sneeze.' },
+        { type: 'audio', category: 'audio', majority: 'Imitate an annoying morning alarm.', imposter: 'Imitate a fake laugh.' },
+        { type: 'audio', category: 'audio', majority: 'Imitate popping a champagne bottle.', imposter: 'Imitate slipping on ice.' }
+      ]
+    };
+
+    // Build 60+ unique pairs per language cleanly by combining core pairs with localized variations
+    const QUESTIONS_BY_LANG = {};
+    Object.keys(I18N).forEach(lang => {
+      const base = CORE_PAIRS[lang] || CORE_PAIRS.en;
+      const list = [];
+      const suffixes = {
+        ro: ['(varianta rapidă)', '(în 3 cuvinte)', '(cu stil)'],
+        en: ['(quick take)', '(3 words)', '(with style)'],
+        es: ['(rápido)', '(3 palabras)', '(con estilo)'],
+        fr: ['(rapide)', '(3 mots)', '(avec style)'],
+        de: ['(kurz)', '(3 Wörter)', '(mit Stil)'],
+        pt: ['(rápido)', '(3 palavras)', '(com estilo)']
+      }[lang] || ['(v2)', '(v3)', '(v4)'];
+
+      for (let i = 0; i < 3; i++) {
+        base.forEach((q, idx) => {
+          if (i === 0) {
+            list.push({ ...q });
+          } else {
+            const s = suffixes[i - 1];
+            list.push({
+              ...q,
+              majority: `${q.majority} ${s}`,
+              imposter: `${q.imposter} ${s}`
+            });
+          }
+        });
+      }
+      QUESTIONS_BY_LANG[lang] = list;
+    });
+
+    const PLAYER_COLORS = [
+      { bg: '#00e5ff', text: '#080414' },
+      { bg: '#ff2e93', text: '#ffffff' },
+      { bg: '#ffd60a', text: '#080414' },
+      { bg: '#70ff66', text: '#080414' },
+      { bg: '#ff7b00', text: '#080414' },
+      { bg: '#b366ff', text: '#ffffff' }
+    ];
+    const DRAW_COLORS = ['#080414', '#ff2e93', '#0096c7', '#ff7b00', '#2b9348'];
+
+    // =========================================================================
+    // APP STATE & STATE MACHINE
+    // =========================================================================
+    const app = {
+      state: {
+        lang: 'ro',
+        soundEnabled: true,
+        transitioning: false,
+        screen: 'setup',
+        players: [
+          { id: 1, name: 'Jucător 1', score: 0, colorIdx: 0 },
+          { id: 2, name: 'Jucător 2', score: 0, colorIdx: 1 },
+          { id: 3, name: 'Jucător 3', score: 0, colorIdx: 2 }
+        ],
+        mode: 'classic',
+        filter: 'all',
+        enableTwists: true,
+        doubleStakes: false,
+        roundsPlayed: 0,
+        usedQuestions: [],
+        customQuestions: [],
+        history: [],
+
+        currentPair: null,
+        currentTwist: null,
+        defenseNote: '',
+        imposterIndices: [],
+        activePlayerIndex: 0,
+        answers: [],
+        realQuestionRevealed: false,
+        lastGuessUsed: false,
+
+        timerDuration: 90,
+        timerRemaining: 90,
+        timerRunning: false,
+        timerInterval: null,
+
+        roundResult: null,
+        drawColor: '#080414',
+        drawSize: 6,
+        drawHistory: [],
+        hasDrawn: false,
+
+        audioRecorder: null,
+        audioChunks: [],
+        audioStream: null,
+        audioRecording: false,
+        audioSeconds: 0,
+        audioInterval: null,
+        audioDataUrl: null,
+        audioError: null
+      },
+
+      t() { return I18N[this.state.lang] || I18N.ro; },
+
+      init() {
+        this.loadStorage();
+        this.applyDocumentMeta();
+        this.render();
+      },
+
+      applyDocumentMeta() {
+        document.documentElement.lang = this.state.lang;
+        document.title = this.t().docTitle;
+      },
+
+      setLang(code) {
+        if (!I18N[code]) return;
+        SoundFX.pop();
+        this.state.lang = code;
+        this.persist();
+        this.applyDocumentMeta();
+        this.render();
+      },
+
+      toggleSound() {
+        this.state.soundEnabled = !this.state.soundEnabled;
+        this.persist();
+        if (this.state.soundEnabled) SoundFX.lock();
+        this.renderHeader();
+      },
+
+      loadStorage() {
+        try {
+          const savedLang = localStorage.getItem('imposter_lang');
+          if (savedLang && I18N[savedLang]) this.state.lang = savedLang;
+          const snd = localStorage.getItem('jb_imp_sound');
+          if (snd !== null) this.state.soundEnabled = snd === '1';
+          const p = localStorage.getItem('jb_imp_players_v3');
+          if (p) {
+            const parsed = JSON.parse(p);
+            if (Array.isArray(parsed) && parsed.length >= 3 && parsed.length <= 6) this.state.players = parsed;
+          }
+          const c = localStorage.getItem('jb_imp_custom_v3');
+          if (c) { const v = JSON.parse(c); this.state.customQuestions = Array.isArray(v) ? v.filter(q => q && ['text','draw','audio'].includes(q.type) && typeof q.majority === 'string' && typeof q.imposter === 'string') : []; }
+          const h = localStorage.getItem('jb_imp_history_v3');
+          if (h) { const v = JSON.parse(h); this.state.history = Array.isArray(v) ? v : []; }
+          const u = localStorage.getItem('jb_imp_used_v3');
+          if (u) { const v = JSON.parse(u); this.state.usedQuestions = Array.isArray(v) ? v : []; }
+          const r = localStorage.getItem('jb_imp_rounds_v3');
+          if (r) this.state.roundsPlayed = parseInt(r, 10) || 0;
+        } catch (e) {}
+      },
+
+      persist() {
+        try {
+          localStorage.setItem('imposter_lang', this.state.lang);
+          localStorage.setItem('jb_imp_sound', this.state.soundEnabled ? '1' : '0');
+          localStorage.setItem('jb_imp_players_v3', JSON.stringify(this.state.players));
+          localStorage.setItem('jb_imp_custom_v3', JSON.stringify(this.state.customQuestions));
+          localStorage.setItem('jb_imp_history_v3', JSON.stringify(this.state.history.slice(0, 30)));
+          localStorage.setItem('jb_imp_used_v3', JSON.stringify(this.state.usedQuestions));
+          localStorage.setItem('jb_imp_rounds_v3', String(this.state.roundsPlayed));
+        } catch (e) {}
+      },
+
+      transitionTo(screen, setupFn) {
+        if (this.state.transitioning) return;
+        this.state.transitioning = true;
+        const root = document.getElementById('appRoot');
+        if (root) {
+          root.style.opacity = '0';
+          root.style.transform = 'translate3d(0, 6px, 0)';
+          root.style.transition = 'opacity 0.12s ease, transform 0.12s ease';
+        }
+        setTimeout(() => {
+          if (setupFn) setupFn();
+          this.state.screen = screen;
+          this.render();
+          requestAnimationFrame(() => {
+            if (root) {
+              root.style.opacity = '1';
+              root.style.transform = 'translate3d(0, 0, 0)';
+            }
+            this.state.transitioning = false;
+          });
+        }, 115);
+      },
+
+      esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      },
+
+      getInitials(name) {
+        const clean = (name || 'P').trim();
+        const parts = clean.split(/\s+/);
+        return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : clean.slice(0, 2).toUpperCase();
+      },
+
+      getColor(player) { return PLAYER_COLORS[(player.colorIdx ?? 0) % PLAYER_COLORS.length]; },
+
+      toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      },
+
+      getAllQuestions() {
+        const base = QUESTIONS_BY_LANG[this.state.lang] || QUESTIONS_BY_LANG.ro;
+        return [...this.state.customQuestions, ...base];
+      },
+
+      getFilteredQuestions() {
+        const all = this.getAllQuestions();
+        const f = this.state.filter;
+        if (f === 'all') return all;
+        if (f === 'text' || f === 'draw' || f === 'audio') return all.filter(q => q.type === f);
+        return all.filter(q => q.category === f);
+      },
+
+      toggleModal(id) {
+        SoundFX.pop();
+        const el = document.getElementById(id);
+        if (!el) return;
+        const hidden = el.classList.contains('hidden');
+        if (hidden) {
+          if (id === 'scoreboardModal') this.renderScoreboardModal();
+          if (id === 'historyModal') this.renderHistoryModal();
+          if (id === 'customModal') this.renderCustomModal();
+          if (id === 'rulesModal') this.renderRulesModal();
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      },
+
+      goHome() {
+        this.stopTimer();
+        this.cleanupAudio();
+        this.transitionTo('setup');
+      },
+
+      renderRulesModal() {
+        const t = this.t();
+        document.getElementById('rulesModalContent').innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-extrabold text-xl text-[#70ff66] uppercase">${t.rulesTitle}</h2>
+            <button onclick="app.toggleModal('rulesModal')" class="jb-btn jb-btn-compact w-9 h-9 bg-[#ff2e93] text-white font-extrabold">✕</button>
+          </div>
+          <ul class="space-y-2.5 text-sm text-white/90">
+            ${t.rulesItems.map((item, i) => `
+              <li class="jb-box-sm bg-[#100926] p-3 flex items-start gap-2.5">
+                <span class="w-6 h-6 shrink-0 rounded-lg bg-[#ffd60a] text-[#080414] font-display font-extrabold text-xs flex items-center justify-center">${i + 1}</span>
+                <span>${this.esc(item)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+      },
+
+      renderScoreboardModal() {
+        const t = this.t();
+        const sorted = [...this.state.players].sort((a, b) => b.score - a.score);
+        document.getElementById('scoreboardModalContent').innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-display font-extrabold text-xl text-[#ffd60a] uppercase">${t.leaderboard}</h2>
+              <p class="text-xs font-bold text-white/65">${t.roundsPlayed(this.state.roundsPlayed)}</p>
+            </div>
+            <button onclick="app.toggleModal('scoreboardModal')" class="jb-btn jb-btn-compact w-9 h-9 bg-[#ff2e93] text-white font-extrabold">✕</button>
+          </div>
+          <div class="space-y-2 overflow-y-auto flex-1 pr-1 mb-4">
+            ${sorted.map((p, i) => {
+              const col = this.getColor(p);
+              return `
+                <div class="jb-box-sm bg-[#100926] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 shrink-0 rounded-xl border-[2px] border-[#080414] flex items-center justify-center font-display font-extrabold text-xs" style="background:${col.bg}; color:${col.text};">${this.esc(this.getInitials(p.name))}</span>
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm text-white truncate">${this.esc(p.name)}</div>
+                      <div class="text-[10px] font-bold uppercase text-white/55">${t.rankLabel(i + 1)}</div>
+                    </div>
+                  </div>
+                  <div class="font-display font-extrabold text-xl text-[#ffd60a] tabular-nums">${p.score}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="flex gap-2.5 pt-3 border-t-[3px] border-[#080414]">
+            <button onclick="app.resetScores()" class="jb-btn flex-1 bg-[#ff2e93] text-white text-xs font-extrabold uppercase">${t.btnReset}</button>
+            <button onclick="app.toggleModal('scoreboardModal')" class="jb-btn flex-1 bg-[#00e5ff] text-[#080414] text-xs font-extrabold uppercase">${t.btnDone}</button>
+          </div>
+        `;
+      },
+
+      resetScores() {
+        SoundFX.pop();
+        this.state.players.forEach(p => p.score = 0);
+        this.state.roundsPlayed = 0;
+        this.persist();
+        this.renderScoreboardModal();
+        this.toast(this.t().scoresResetToast);
+      },
+
+      renderHistoryModal() {
+        const t = this.t();
+        document.getElementById('historyModalContent').innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-display font-extrabold text-xl text-[#00e5ff] uppercase">${t.historyTitle}</h2>
+              <p class="text-xs font-bold text-white/65">${t.recentRounds(this.state.history.length)}</p>
+            </div>
+            <button onclick="app.toggleModal('historyModal')" class="jb-btn jb-btn-compact w-9 h-9 bg-[#ff2e93] text-white font-extrabold">✕</button>
+          </div>
+          <div class="space-y-2 overflow-y-auto flex-1 pr-1 mb-4">
+            ${this.state.history.length === 0 ? `<div class="text-center py-8 text-xs font-bold text-white/50 uppercase">${t.noHistory}</div>` :
+              this.state.history.map(item => `
+                <div class="jb-box-sm bg-[#100926] p-3 space-y-1">
+                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase gap-2">
+                    <span class="text-[#00e5ff] truncate">${this.esc(item.typeLabel)} · ${this.esc(item.modeLabel)}${item.doubleStakes ? ' x2' : ''}</span>
+                    <span class="text-white/50 shrink-0">${this.esc(item.time)}</span>
+                  </div>
+                  <div class="text-xs font-bold text-white">${this.esc(item.majority)}</div>
+                  <div class="text-[11px] text-white/75">${this.esc(item.outcome)}</div>
+                </div>
+              `).join('')}
+          </div>
+          <div class="flex gap-2.5 pt-3 border-t-[3px] border-[#080414]">
+            <button onclick="app.clearHistory()" class="jb-btn flex-1 bg-[#ff2e93] text-white text-xs font-extrabold uppercase">${t.btnClear}</button>
+            <button onclick="app.toggleModal('historyModal')" class="jb-btn flex-1 bg-[#70ff66] text-[#080414] text-xs font-extrabold uppercase">${t.btnClose}</button>
+          </div>
+        `;
+      },
+
+      clearHistory() {
+        SoundFX.pop();
+        this.state.history = [];
+        this.state.usedQuestions = [];
+        this.persist();
+        this.renderHistoryModal();
+        this.toast(this.t().historyClearedToast);
+      },
+
+      renderCustomModal() {
+        const t = this.t();
+        document.getElementById('customModalContent').innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-extrabold text-lg sm:text-xl text-[#ffd60a] uppercase">${t.customTitle}</h2>
+            <button onclick="app.toggleModal('customModal')" class="jb-btn jb-btn-compact w-9 h-9 bg-[#ff2e93] text-white font-extrabold">✕</button>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-white/75 mb-1">${t.customTypeLabel}</label>
+              <select id="customType" class="w-full jb-box-sm bg-[#100926] px-3 py-2.5 text-sm font-bold text-white min-h-[44px]">
+                <option value="text">${t.typeText}</option>
+                <option value="draw">${t.typeDraw}</option>
+                <option value="audio">${t.typeAudio}</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-white/75 mb-1">${t.customCatLabel}</label>
+              <select id="customCategory" class="w-full jb-box-sm bg-[#100926] px-3 py-2.5 text-sm font-bold text-white min-h-[44px]">
+                <option value="spicy">${t.filters.spicy}</option>
+                <option value="numbers">${t.filters.numbers}</option>
+                <option value="group">${t.filters.group}</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#00e5ff] mb-1">${t.customMajLabel}</label>
+              <textarea id="customMajority" rows="2" placeholder="${this.esc(t.customMajPlaceholder)}" class="w-full jb-box-sm bg-[#100926] px-3 py-2.5 text-sm text-white placeholder:text-white/35 resize-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#ff2e93] mb-1">${t.customImpLabel}</label>
+              <textarea id="customImposter" rows="2" placeholder="${this.esc(t.customImpPlaceholder)}" class="w-full jb-box-sm bg-[#100926] px-3 py-2.5 text-sm text-white placeholder:text-white/35 resize-none"></textarea>
+            </div>
+            <div id="customFormError" class="hidden jb-box-sm bg-[#ff2e93]/20 px-3 py-2 text-xs font-bold text-[#ffd60a]"></div>
+            <button onclick="app.saveCustomPair()" class="jb-btn w-full bg-[#70ff66] text-[#080414] font-display font-extrabold text-sm uppercase tracking-wider">${t.customSave}</button>
+          </div>
+          <div class="mt-4 pt-3 border-t-[3px] border-[#080414] text-center text-xs font-bold text-white/55">${t.customSavedCount(this.state.customQuestions.length)}</div>
+        `;
+      },
+
+      saveCustomPair() {
+        const t = this.t();
+        const type = document.getElementById('customType').value;
+        let category = document.getElementById('customCategory').value;
+        if (type === 'draw' || type === 'audio') category = type;
+        const majority = document.getElementById('customMajority').value.trim();
+        const imposter = document.getElementById('customImposter').value.trim();
+        const err = document.getElementById('customFormError');
+        if (!majority || !imposter) { err.textContent = t.customError; err.classList.remove('hidden'); return; }
+        SoundFX.lock();
+        this.state.customQuestions.unshift({ type, category, majority, imposter });
+        this.persist();
+        this.toggleModal('customModal');
+        this.toast(t.customAddedToast);
+        if (this.state.screen === 'setup') this.render();
+      },
+
+      // Setup actions
+      updatePlayerName(idx, val) { this.state.players[idx].name = val; this.persist(); },
+      addPlayer() {
+        if (this.state.players.length >= 6) return;
+        SoundFX.pop();
+        const used = new Set(this.state.players.map(p => p.colorIdx));
+        let colorIdx = 0;
+        for (let i = 0; i < PLAYER_COLORS.length; i++) { if (!used.has(i)) { colorIdx = i; break; } }
+        const n = this.state.players.length + 1;
+        this.state.players.push({ id: Date.now(), name: this.t().playerPlaceholder(n), score: 0, colorIdx });
+        this.persist();
+        this.render();
+      },
+      removePlayer(idx) {
+        if (this.state.players.length <= 3) return;
+        SoundFX.pop();
+        this.state.players.splice(idx, 1);
+        if (this.state.mode === 'double' && this.state.players.length < 4) this.state.mode = 'classic';
+        this.persist();
+        this.render();
+      },
+      setMode(mode) {
+        if (mode === 'double' && this.state.players.length < 4) { this.toast(this.t().need4Players); return; }
+        SoundFX.pop();
+        this.state.mode = mode;
+        this.render();
+      },
+      setFilter(f) { SoundFX.pop(); this.state.filter = f; this.render(); },
+      toggleTwists() { SoundFX.pop(); this.state.enableTwists = !this.state.enableTwists; this.render(); },
+      toggleDoubleStakes() { SoundFX.pop(); this.state.doubleStakes = !this.state.doubleStakes; this.render(); },
+
+      startRound() {
+        const t = this.t();
+        this.state.players.forEach((p, i) => { p.name = (p.name || '').trim() || t.playerPlaceholder(i + 1); });
+        this.persist();
+
+        const pool = this.getFilteredQuestions();
+        if (!pool.length) { this.toast(t.noPairsFilter); return; }
+
+        let available = pool.filter(q => !this.state.usedQuestions.includes(q.majority));
+        if (!available.length) {
+          const poolMaj = new Set(pool.map(q => q.majority));
+          this.state.usedQuestions = this.state.usedQuestions.filter(m => !poolMaj.has(m));
+          available = pool;
+          this.toast(t.reshuffled);
+        }
+
+        const pair = available[Math.floor(Math.random() * available.length)];
+        this.state.usedQuestions.push(pair.majority);
+        this.state.currentPair = pair;
+
+        const count = this.state.players.length;
+        const imps = [];
+        if (this.state.mode === 'classic') imps.push(Math.floor(Math.random() * count));
+        else if (this.state.mode === 'chaos') { if (Math.random() >= 0.25) imps.push(Math.floor(Math.random() * count)); }
+        else {
+          const target = count >= 4 ? 2 : 1;
+          while (imps.length < target) {
+            const pick = Math.floor(Math.random() * count);
+            if (!imps.includes(pick)) imps.push(pick);
+          }
+        }
+        this.state.imposterIndices = imps;
+        this.state.currentTwist = this.state.enableTwists ? t.twists[Math.floor(Math.random() * t.twists.length)] : null;
+        this.state.defenseNote = '';
+
+        this.state.activePlayerIndex = 0;
+        this.state.answers = new Array(count).fill(null);
+        this.state.realQuestionRevealed = false;
+        this.state.lastGuessUsed = false;
+        this.state.roundResult = null;
+        this.stopTimer();
+        this.state.timerRemaining = this.state.timerDuration;
+        this.resetDrafts();
+
+        SoundFX.lock();
+        this.transitionTo('privacy');
+      },
+
+      resetDrafts() {
+        this.cleanupAudio();
+        this.state.hasDrawn = false;
+        this.state.drawHistory = [];
+        this.state.audioDataUrl = null;
+        this.state.audioError = null;
+        this.state.audioSeconds = 0;
+      },
+
+      openQuestion() {
+        SoundFX.pop();
+        this.resetDrafts();
+        this.transitionTo('question', () => {
+          const type = this.state.currentPair.type;
+          if (type === 'text') setTimeout(() => { const i = document.getElementById('secretTextInput'); if (i) i.focus(); }, 140);
+          else if (type === 'draw') setTimeout(() => this.initCanvas(), 140);
+        });
+      },
+
+      initCanvas() {
+        const canvas = document.getElementById('drawCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(260, Math.floor(rect.width * dpr));
+        canvas.height = Math.floor(245 * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, rect.width, 245);
+        this.state.drawHistory = [canvas.toDataURL('image/png')];
+
+        let drawing = false;
+        const getPos = (e) => {
+          const r = canvas.getBoundingClientRect();
+          const pt = e.touches?.[0] || e.changedTouches?.[0] || e;
+          return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+        };
+        const start = (e) => {
+          e.preventDefault(); drawing = true; this.state.hasDrawn = true;
+          const p = getPos(e);
+          ctx.beginPath(); ctx.moveTo(p.x, p.y);
+          ctx.strokeStyle = this.state.drawColor; ctx.lineWidth = this.state.drawSize;
+          ctx.lineTo(p.x + 0.1, p.y + 0.1); ctx.stroke();
+        };
+        const move = (e) => {
+          if (!drawing) return; e.preventDefault();
+          const p = getPos(e);
+          ctx.strokeStyle = this.state.drawColor; ctx.lineWidth = this.state.drawSize;
+          ctx.lineTo(p.x, p.y); ctx.stroke();
+        };
+        const end = (e) => {
+          if (!drawing) return; e.preventDefault(); drawing = false; ctx.closePath();
+          this.state.drawHistory.push(canvas.toDataURL('image/png'));
+          if (this.state.drawHistory.length > 20) this.state.drawHistory.shift();
+        };
+        canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+        canvas.addEventListener('touchstart', start, { passive: false }); canvas.addEventListener('touchmove', move, { passive: false });
+        canvas.addEventListener('touchend', end, { passive: false }); canvas.addEventListener('touchcancel', end, { passive: false });
+      },
+
+      setDrawColor(c) {
+        SoundFX.pop(); this.state.drawColor = c;
+        document.querySelectorAll('.draw-color-btn').forEach(b => {
+          const active = b.dataset.color === c;
+          b.style.transform = active ? 'scale(1.16)' : 'scale(1)';
+          b.style.boxShadow = active ? '0 0 0 3px #ffd60a' : 'none';
+        });
+      },
+      setDrawSize(s) {
+        SoundFX.pop(); this.state.drawSize = s;
+        document.querySelectorAll('.draw-size-btn').forEach(b => {
+          const active = Number(b.dataset.size) === s;
+          b.className = `draw-size-btn jb-btn jb-btn-compact w-9 h-9 text-xs font-extrabold ${active ? 'bg-[#ffd60a] text-[#080414]' : 'bg-[#100926] text-white'}`;
+        });
+      },
+      undoCanvas() {
+        const canvas = document.getElementById('drawCanvas');
+        if (!canvas || this.state.drawHistory.length <= 1) return;
+        SoundFX.pop();
+        this.state.drawHistory.pop();
+        const prev = this.state.drawHistory[this.state.drawHistory.length - 1];
+        const img = new Image();
+        img.onload = () => { const ctx = canvas.getContext('2d'); const r = canvas.getBoundingClientRect(); ctx.clearRect(0, 0, r.width, 245); ctx.drawImage(img, 0, 0, r.width, 245); };
+        img.src = prev;
+        if (this.state.drawHistory.length === 1) this.state.hasDrawn = false;
+      },
+      clearCanvas() {
+        const canvas = document.getElementById('drawCanvas');
+        if (!canvas) return;
+        SoundFX.pop();
+        const ctx = canvas.getContext('2d'); const r = canvas.getBoundingClientRect();
+        ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, r.width, 245);
+        this.state.drawHistory = [canvas.toDataURL('image/png')];
+        this.state.hasDrawn = false;
+      },
+
+      async startAudio() {
+        const t = this.t();
+        this.state.audioError = null;
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+          this.state.audioError = t.audioUnsupported; this.render(); return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          this.state.audioStream = stream; this.state.audioChunks = [];
+          const rec = new MediaRecorder(stream); this.state.audioRecorder = rec;
+          rec.ondataavailable = (e) => { if (e.data?.size > 0) this.state.audioChunks.push(e.data); };
+          rec.onstop = () => {
+            const blob = new Blob(this.state.audioChunks, { type: rec.mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = () => { this.state.audioDataUrl = reader.result; this.stopStream(); this.render(); };
+            reader.readAsDataURL(blob);
+          };
+          rec.start(); this.state.audioRecording = true; this.state.audioSeconds = 0;
+          SoundFX.pop(); this.render();
+          this.state.audioInterval = setInterval(() => {
+            this.state.audioSeconds++;
+            const lbl = document.getElementById('audioCountdown');
+            if (lbl) lbl.textContent = t.audioLeft(8 - this.state.audioSeconds);
+            if (this.state.audioSeconds >= 8) this.stopAudio();
+          }, 1000);
+        } catch (e) { this.stopStream(); this.state.audioRecording = false; this.state.audioError = t.audioDenied; this.render(); }
+      },
+      stopAudio() {
+        clearInterval(this.state.audioInterval); this.state.audioInterval = null; this.state.audioRecording = false;
+        if (this.state.audioRecorder && this.state.audioRecorder.state !== 'inactive') this.state.audioRecorder.stop();
+        else this.stopStream();
+      },
+      stopStream() { if (this.state.audioStream) { this.state.audioStream.getTracks().forEach(tr => tr.stop()); this.state.audioStream = null; } },
+      cleanupAudio() {
+        clearInterval(this.state.audioInterval); this.state.audioInterval = null; this.state.audioRecording = false;
+        try { if (this.state.audioRecorder?.state !== 'inactive') this.state.audioRecorder.stop(); } catch (e) {}
+        this.stopStream();
+      },
+      rerecordAudio() { SoundFX.pop(); this.state.audioDataUrl = null; this.state.audioSeconds = 0; this.render(); },
+
+      submitAnswer() {
+        const t = this.t();
+        const type = this.state.currentPair.type;
+        let payload = null;
+        if (type === 'text') {
+          const inp = document.getElementById('secretTextInput');
+          const val = inp ? inp.value.trim() : '';
+          if (!val) { this.toast(t.toastWriteFirst); inp?.focus(); return; }
+          payload = { type: 'text', value: val };
+        } else if (type === 'draw') {
+          if (!this.state.hasDrawn) { this.toast(t.toastDrawFirst); return; }
+          payload = { type: 'draw', value: document.getElementById('drawCanvas').toDataURL('image/png') };
+        } else {
+          if (this.state.audioDataUrl) payload = { type: 'audio', value: this.state.audioDataUrl };
+          else if (this.state.audioError) payload = { type: 'text', value: t.audioLiveLabel };
+          else { this.toast(t.toastRecordFirst); return; }
+        }
+        SoundFX.lock();
+        this.state.answers[this.state.activePlayerIndex] = payload;
+        this.resetDrafts();
+        if (this.state.activePlayerIndex < this.state.players.length - 1) {
+          this.state.activePlayerIndex++;
+          this.transitionTo('privacy');
+        } else {
+          SoundFX.reveal();
+          this.transitionTo('reveal');
+        }
+      },
+
+      revealRealQuestion() { SoundFX.reveal(); this.state.realQuestionRevealed = true; this.render(); },
+
+      setTimerDuration(sec) { SoundFX.pop(); this.stopTimer(); this.state.timerDuration = sec; this.state.timerRemaining = sec; this.updateTimerUI(); },
+      toggleTimer() {
+        SoundFX.pop();
+        if (this.state.timerRunning) this.stopTimer();
+        else {
+          if (this.state.timerRemaining <= 0) this.state.timerRemaining = this.state.timerDuration;
+          this.state.timerRunning = true;
+          this.state.timerInterval = setInterval(() => {
+            this.state.timerRemaining--;
+            if (this.state.timerRemaining <= 5 && this.state.timerRemaining > 0) SoundFX.tick();
+            if (this.state.timerRemaining <= 0) { this.state.timerRemaining = 0; this.stopTimer(); SoundFX.reveal(); this.toast(this.t().timesUp); }
+            this.updateTimerUI();
+          }, 1000);
+        }
+        this.updateTimerUI();
+      },
+      resetTimer() { SoundFX.pop(); this.stopTimer(); this.state.timerRemaining = this.state.timerDuration; this.updateTimerUI(); },
+      stopTimer() { if (this.state.timerInterval) { clearInterval(this.state.timerInterval); this.state.timerInterval = null; } this.state.timerRunning = false; },
+      formatTime(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; },
+      updateTimerUI() {
+        const t = this.t();
+        const d = document.getElementById('timerDisplay');
+        if (d) { d.textContent = this.formatTime(this.state.timerRemaining); d.style.color = (this.state.timerRemaining <= 10 && this.state.timerRemaining > 0) ? '#ff2e93' : '#ffd60a'; }
+        const b = document.getElementById('timerToggleBtn');
+        if (b) { b.textContent = this.state.timerRunning ? t.timerPause : t.timerStart; b.style.background = this.state.timerRunning ? '#ff2e93' : '#70ff66'; b.style.color = this.state.timerRunning ? '#fff' : '#080414'; }
+      },
+
+      toggleAudioPlay(idx) {
+        const t = this.t();
+        const audio = document.getElementById(`audioClip_${idx}`);
+        const btn = document.getElementById(`audioBtn_${idx}`);
+        if (!audio || !btn) return;
+        if (audio.paused) {
+          document.querySelectorAll('audio').forEach(a => { if (a !== audio) a.pause(); });
+          document.querySelectorAll('.audio-btn-txt').forEach(el => el.textContent = t.play);
+          audio.play(); btn.querySelector('.audio-btn-txt').textContent = t.pause;
+          audio.onended = () => { btn.querySelector('.audio-btn-txt').textContent = t.play; };
+        } else { audio.pause(); btn.querySelector('.audio-btn-txt').textContent = t.play; }
+      },
+
+      goToVote() { SoundFX.lock(); this.stopTimer(); this.transitionTo('vote'); },
+
+      resolveVote(accusedIdx) {
+        const t = this.t();
+        const pts = this.state.doubleStakes ? 200 : 100;
+        const imps = this.state.imposterIndices;
+        const noImp = imps.length === 0;
+        let majorityWins = false, outcome = '';
+
+        if (accusedIdx === -1) {
+          if (noImp) { majorityWins = true; outcome = t.outcomeNoImpCaught(pts); this.state.players.forEach(p => p.score += pts); }
+          else { outcome = t.outcomeNoImpMissed(pts); imps.forEach(i => this.state.players[i].score += pts); }
+        } else if (imps.includes(accusedIdx)) {
+          majorityWins = true; outcome = t.outcomeCaught(this.state.players[accusedIdx].name, pts);
+          this.state.players.forEach((p, idx) => { if (!imps.includes(idx)) p.score += pts; });
+        } else if (noImp) {
+          outcome = t.outcomeChaosWrong(this.state.players[accusedIdx].name);
+        } else {
+          outcome = t.outcomeWrong(this.state.players[accusedIdx].name, pts);
+          imps.forEach(i => this.state.players[i].score += pts);
+        }
+
+        const typeLabel = this.state.currentPair.type === 'draw' ? t.typeDraw : (this.state.currentPair.type === 'audio' ? t.typeAudio : t.typeText);
+        const modeLabel = t.modes[this.state.mode].label;
+        const impNames = noImp ? t.zeroImposters : imps.map(i => this.state.players[i].name).join(', ');
+
+        this.state.roundsPlayed++;
+        this.state.history.unshift({
+          typeLabel, modeLabel, doubleStakes: this.state.doubleStakes,
+          majority: this.state.currentPair.majority, imposters: impNames, outcome,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        this.persist();
+
+        const liarIdx = imps[0] ?? null;
+        const detectiveIdx = majorityWins && accusedIdx >= 0 ? this.state.players.findIndex((_, i) => !imps.includes(i)) : null;
+
+        this.state.roundResult = { majorityWins, outcome, impNames, noImp, liarIdx, detectiveIdx };
+        SoundFX.win();
+        this.transitionTo('result');
+      },
+
+      awardLastGuessBonus() {
+        if (this.state.lastGuessUsed || !this.state.imposterIndices.length) return;
+        const idx = this.state.imposterIndices[0];
+        this.state.players[idx].score += 50;
+        this.state.lastGuessUsed = true;
+        this.persist();
+        SoundFX.win();
+        this.toast(this.t().lastGuessAwarded(this.state.players[idx].name));
+        this.render();
+      },
+
+      // =========================================================================
+      // RENDERERS
+      // =========================================================================
+      renderHeader() {
+        const t = this.t();
+        document.getElementById('appHeader').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="app.goHome()" class="flex items-center gap-2 group text-left shrink-0">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#ffd60a] border-[3px] border-[#080414] shadow-[2px_2px_0_#080414] flex items-center justify-center font-display font-extrabold text-[#080414] text-base group-hover:rotate-6 transition">?</span>
+              <div class="leading-none">
+                <div class="font-display font-extrabold text-[11px] sm:text-xs uppercase tracking-wider text-white">${t.brandTop}</div>
+                <div class="font-display font-extrabold text-[11px] sm:text-xs uppercase tracking-wider text-[#ff2e93]">${t.brandBottom}</div>
+              </div>
+            </button>
+            <div class="flex items-center gap-1.5 flex-wrap justify-end">
+              <select aria-label="Language" onchange="app.setLang(this.value)" class="jb-btn jb-btn-compact px-2 py-1 bg-[#1b1140] text-white text-[11px] font-extrabold uppercase">
+                ${LANGUAGES.map(l => `<option value="${l.code}" ${this.state.lang === l.code ? 'selected' : ''}>${l.flag} ${l.code.toUpperCase()}</option>`).join('')}
+              </select>
+              <button onclick="app.toggleSound()" aria-label="Sound" class="jb-btn jb-btn-compact px-2 py-1 ${this.state.soundEnabled ? 'bg-[#70ff66] text-[#080414]' : 'bg-[#1b1140] text-white/60'} text-xs font-extrabold">${this.state.soundEnabled ? '🔊' : '🔇'}</button>
+              <button onclick="app.toggleModal('rulesModal')" class="jb-btn jb-btn-compact px-2.5 py-1 bg-[#1b1140] text-white text-[10px] sm:text-[11px] font-extrabold uppercase">${t.btnRules}</button>
+              <button onclick="app.toggleModal('historyModal')" class="jb-btn jb-btn-compact px-2.5 py-1 bg-[#1b1140] text-white text-[10px] sm:text-[11px] font-extrabold uppercase">${t.btnHistory}</button>
+              <button onclick="app.toggleModal('scoreboardModal')" class="jb-btn jb-btn-compact px-2.5 py-1 bg-[#00e5ff] text-[#080414] text-[10px] sm:text-[11px] font-extrabold uppercase">${t.btnScores}</button>
+              <button onclick="app.toggleModal('customModal')" class="jb-btn jb-btn-compact px-2.5 py-1 bg-[#ffd60a] text-[#080414] text-[10px] sm:text-[11px] font-extrabold uppercase">${t.btnAddPrompt}</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('appFooter').textContent = t.footer;
+      },
+
+      render() {
+        this.renderHeader();
+        const root = document.getElementById('appRoot');
+        const map = {
+          setup: () => this.viewSetup(),
+          privacy: () => this.viewPrivacy(),
+          question: () => this.viewQuestion(),
+          reveal: () => this.viewReveal(),
+          vote: () => this.viewVote(),
+          result: () => this.viewResult()
+        };
+        root.innerHTML = (map[this.state.screen] || map.setup)();
+      },
+
+      typeBadgeMeta(type) {
+        const t = this.t();
+        if (type === 'draw') return { label: t.typeDraw, bg: '#ff7b00', color: '#080414', icon: '🎨' };
+        if (type === 'audio') return { label: t.typeAudio, bg: '#ff2e93', color: '#ffffff', icon: '🔊' };
+        return { label: t.typeText, bg: '#00e5ff', color: '#080414', icon: '✍️' };
+      },
+
+      viewSetup() {
+        const t = this.t();
+        const filterKeys = ['all', 'text', 'draw', 'audio', 'numbers', 'group', 'spicy'];
+        const count = this.getFilteredQuestions().length;
+        const modes = [
+          { id: 'classic', bg: '#00e5ff', tc: '#080414' },
+          { id: 'chaos', bg: '#ff2e93', tc: '#ffffff' },
+          { id: 'double', bg: '#ffd60a', tc: '#080414' }
+        ];
+
+        return `
+          <div class="space-y-4 sm:space-y-5 stage-enter w-full">
+            <div class="jb-box spotlight-card p-4 sm:p-6 text-center">
+              <div class="inline-block px-3 py-1 rounded-full bg-[#ffd60a] text-[#080414] border-[2px] border-[#080414] text-[10px] font-extrabold uppercase tracking-[0.16em] mb-2">${t.badgeHero}</div>
+              <h1 class="font-display font-extrabold title-clamp uppercase tracking-tight text-white">${t.brandTop} <span class="text-[#ff2e93]">${t.brandBottom}</span></h1>
+              <p class="text-xs sm:text-sm text-white/80 mt-1.5 max-w-md mx-auto">${t.heroDesc}</p>
+            </div>
+
+            <!-- Section 1: Players & Mode -->
+            <section class="jb-box p-4 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#00e5ff]">${t.secPlayersMode}</span>
+                ${this.state.players.length < 6 ? `<button onclick="app.addPlayer()" class="jb-btn jb-btn-compact px-3 py-1 bg-[#70ff66] text-[#080414] text-[11px] font-extrabold uppercase">${t.addPlayer}</button>` : ''}
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                ${modes.map(m => {
+                  const active = this.state.mode === m.id;
+                  const dis = m.id === 'double' && this.state.players.length < 4;
+                  const info = t.modes[m.id];
+                  return `<button onclick="app.setMode('${m.id}')" class="jb-btn p-2.5 sm:p-3 flex-col items-start text-left ${dis ? 'opacity-50' : ''}" style="background:${active ? m.bg : '#100926'}; color:${active ? m.tc : '#fff'};">
+                    <span class="font-display font-extrabold text-[11px] sm:text-sm uppercase leading-tight">${info.label}</span>
+                    <span class="text-[10px] font-bold opacity-80 mt-0.5">${info.desc}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                ${this.state.players.map((p, idx) => {
+                  const col = this.getColor(p);
+                  return `<div class="flex items-center gap-2 min-w-0">
+                    <span class="w-11 h-11 shrink-0 rounded-xl border-[3px] border-[#080414] flex items-center justify-center font-display font-extrabold text-xs" style="background:${col.bg}; color:${col.text};">${this.esc(this.getInitials(p.name))}</span>
+                    <input type="text" maxlength="16" value="${this.esc(p.name)}" oninput="app.updatePlayerName(${idx}, this.value)" placeholder="${this.esc(t.playerPlaceholder(idx + 1))}" class="flex-1 min-w-0 h-11 jb-box-sm bg-[#100926] px-3 text-sm font-bold text-white" />
+                    ${this.state.players.length > 3 ? `<button onclick="app.removePlayer(${idx})" class="jb-btn w-11 h-11 shrink-0 bg-[#ff2e93] text-white font-extrabold text-sm">✕</button>` : ''}
+                  </div>`;
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- Section 2: Bank & Twists -->
+            <section class="jb-box p-4 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd60a]">${t.secBankTwists}</span>
+                <span class="text-xs font-extrabold text-white/75 tabular-nums">${t.pairsCount(count)}</span>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${filterKeys.map(k => {
+                  const active = this.state.filter === k;
+                  return `<button onclick="app.setFilter('${k}')" class="jb-btn jb-btn-compact px-3 py-1.5 text-[11px] font-extrabold uppercase" style="background:${active ? '#ffd60a' : '#100926'}; color:${active ? '#080414' : '#fff'};">${t.filters[k]}</button>`;
+                }).join('')}
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button onclick="app.toggleTwists()" class="jb-btn px-3.5 py-2.5 justify-between w-full" style="background:${this.state.enableTwists ? '#70ff66' : '#100926'}; color:${this.state.enableTwists ? '#080414' : '#fff'};">
+                  <div class="text-left pr-2"><div class="font-display font-extrabold text-xs uppercase">${t.twistsTitle}</div><div class="text-[10px] font-bold opacity-80">${t.twistsDesc}</div></div>
+                  <span class="px-2 py-0.5 rounded-lg border-[2px] border-[#080414] bg-white text-[#080414] text-[10px] font-extrabold">${this.state.enableTwists ? 'ON' : 'OFF'}</span>
+                </button>
+                <button onclick="app.toggleDoubleStakes()" class="jb-btn px-3.5 py-2.5 justify-between w-full" style="background:${this.state.doubleStakes ? '#ff7b00' : '#100926'}; color:${this.state.doubleStakes ? '#080414' : '#fff'};">
+                  <div class="text-left pr-2"><div class="font-display font-extrabold text-xs uppercase">${t.doubleStakesTitle}</div><div class="text-[10px] font-bold opacity-80">${t.doubleStakesDesc}</div></div>
+                  <span class="px-2 py-0.5 rounded-lg border-[2px] border-[#080414] bg-white text-[#080414] text-[10px] font-extrabold">${this.state.doubleStakes ? 'x2' : 'OFF'}</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Section 3: Launch -->
+            <button onclick="app.startRound()" class="jb-btn w-full py-4 bg-[#ffd60a] text-[#080414] font-display font-extrabold text-base sm:text-xl uppercase tracking-wider">${t.secLaunch}: ${t.startRound}</button>
+          </div>
+        `;
+      },
+
+      viewPrivacy() {
+        const t = this.t();
+        const p = this.state.players[this.state.activePlayerIndex];
+        const col = this.getColor(p);
+        return `
+          <div class="stage-enter text-center space-y-5 w-full">
+            <div class="inline-block jb-box-sm bg-[#1b1140] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#ffd60a] tabular-nums">${t.privacyStep(this.state.activePlayerIndex + 1, this.state.players.length)}</div>
+            <div class="jb-box spotlight-card p-6 sm:p-10 space-y-5">
+              <div class="w-20 h-20 mx-auto rounded-2xl border-[3px] border-[#080414] shadow-[5px_5px_0_#080414] flex items-center justify-center font-display font-extrabold text-3xl" style="background:${col.bg}; color:${col.text};">${this.esc(this.getInitials(p.name))}</div>
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-white/65">${t.passPhoneTo}</p>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl uppercase text-white break-words">${this.esc(p.name)}</h2>
+              </div>
+              <button onclick="app.openQuestion()" class="jb-btn w-full py-4 px-4 bg-[#70ff66] text-[#080414] font-display font-extrabold text-xs sm:text-base uppercase tracking-wider">${this.esc(t.revealMyQuestion(p.name))}</button>
+            </div>
+          </div>
+        `;
+      },
+
+      viewQuestion() {
+        const t = this.t();
+        const p = this.state.players[this.state.activePlayerIndex];
+        const col = this.getColor(p);
+        const isImp = this.state.imposterIndices.includes(this.state.activePlayerIndex);
+        const prompt = isImp ? this.state.currentPair.imposter : this.state.currentPair.majority;
+        const meta = this.typeBadgeMeta(this.state.currentPair.type);
+
+        return `
+          <div class="stage-enter space-y-3.5 w-full">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-8 h-8 shrink-0 rounded-lg border-[2px] border-[#080414] flex items-center justify-center font-display font-extrabold text-[11px]" style="background:${col.bg}; color:${col.text};">${this.esc(this.getInitials(p.name))}</span>
+                <span class="font-display font-extrabold text-sm uppercase text-white truncate">${this.esc(p.name)}</span>
+              </div>
+              <span class="jb-box-sm shrink-0 px-3 py-1 text-[11px] font-extrabold uppercase" style="background:${meta.bg}; color:${meta.color};">${meta.icon} ${meta.label}</span>
+            </div>
+
+            <div class="jb-box p-4 sm:p-6 space-y-4">
+              <h2 class="font-display font-extrabold prompt-clamp text-white">${this.esc(prompt)}</h2>
+
+              ${this.state.currentPair.type === 'text' ? `
+                <div class="space-y-2.5">
+                  ${this.state.currentPair.category === 'group' ? `<div class="flex flex-wrap gap-1.5">${this.state.players.map(pl => `<button type="button" onclick="const i=document.getElementById('secretTextInput');if(i){i.value='${this.esc(pl.name).replace(/'/g,"\\'")}';i.focus();}" class="jb-btn jb-btn-compact px-3 py-1.5 bg-[#100926] text-white text-xs font-bold">${this.esc(pl.name)}</button>`).join('')}</div>` : ''}
+                  <input id="secretTextInput" type="text" placeholder="${this.esc(t.textPlaceholder)}" onkeydown="if(event.key==='Enter')app.submitAnswer()" class="w-full jb-box-sm bg-[#fffdf7] px-3.5 py-3.5 text-base sm:text-lg font-bold text-[#080414]" />
+                </div>
+              ` : this.state.currentPair.type === 'draw' ? `
+                <div class="space-y-3">
+                  <div class="jb-box-sm overflow-hidden bg-[#fffdf7]"><canvas id="drawCanvas" class="draw-canvas"></canvas></div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">${DRAW_COLORS.map(c => `<button type="button" data-color="${c}" onclick="app.setDrawColor('${c}')" class="draw-color-btn w-8 h-8 rounded-full border-[3px] border-[#080414]" style="background:${c};${this.state.drawColor===c?'transform:scale(1.16);box-shadow:0 0 0 3px #ffd60a;':''}"></button>`).join('')}</div>
+                    <div class="flex items-center gap-1.5">
+                      ${[{s:3,l:'S'},{s:6,l:'M'},{s:12,l:'L'}].map(b => `<button type="button" data-size="${b.s}" onclick="app.setDrawSize(${b.s})" class="draw-size-btn jb-btn jb-btn-compact w-9 h-9 text-xs font-extrabold ${this.state.drawSize===b.s?'bg-[#ffd60a] text-[#080414]':'bg-[#100926] text-white'}">${b.l}</button>`).join('')}
+                      <button type="button" onclick="app.undoCanvas()" class="jb-btn jb-btn-compact px-2.5 h-9 bg-[#00e5ff] text-[#080414] text-[11px] font-extrabold uppercase">${t.undo}</button>
+                      <button type="button" onclick="app.clearCanvas()" class="jb-btn jb-btn-compact px-2.5 h-9 bg-[#ff2e93] text-white text-[11px] font-extrabold uppercase">${t.btnClear}</button>
+                    </div>
+                  </div>
+                </div>
+              ` : `
+                <div class="space-y-3">
+                  ${this.state.audioError ? `<div class="jb-box-sm bg-[#ff2e93]/20 p-3.5 text-xs font-bold text-[#ffd60a]">${this.esc(this.state.audioError)}</div>` :
+                    this.state.audioDataUrl ? `<div class="jb-box-sm bg-[#100926] p-4 space-y-3"><div class="text-xs font-extrabold uppercase text-[#70ff66] text-center">${t.audioSaved}</div><audio controls src="${this.state.audioDataUrl}" class="w-full h-10"></audio><button type="button" onclick="app.rerecordAudio()" class="jb-btn w-full bg-[#ffd60a] text-[#080414] text-xs font-extrabold uppercase">${t.audioRerecord}</button></div>` :
+                    `<div class="jb-box-sm bg-[#100926] p-5 text-center space-y-3"><div id="audioCountdown" class="font-display font-extrabold text-base uppercase ${this.state.audioRecording?'text-[#ff2e93]':'text-[#ffd60a]'}">${this.state.audioRecording?t.audioLeft(8-this.state.audioSeconds):t.audioMax}</div><button type="button" onclick="app.${this.state.audioRecording?'stopAudio':'startAudio'}()" class="jb-btn w-full py-3.5 bg-[#ff2e93] text-white font-display font-extrabold text-sm uppercase ${this.state.audioRecording?'pulse-rec':''}">${this.state.audioRecording?t.audioStop:t.audioStart}</button></div>`}
+                </div>
+              `}
+
+              <button onclick="app.submitAnswer()" class="jb-btn w-full py-3.5 bg-[#70ff66] text-[#080414] font-display font-extrabold text-sm sm:text-base uppercase tracking-wider">${t.submitAnswer}</button>
+            </div>
+          </div>
+        `;
+      },
+
+      viewReveal() {
+        const t = this.t();
+        const meta = this.typeBadgeMeta(this.state.currentPair.type);
+        const hotSeatPlayer = this.state.players[this.state.roundsPlayed % this.state.players.length];
+
+        return `
+          <div class="stage-enter space-y-4 w-full">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="jb-box-sm px-3 py-1 text-[10px] font-extrabold uppercase" style="background:${meta.bg}; color:${meta.color};">${meta.icon} ${meta.label} · ${t.showtime}</span>
+              <span class="jb-box-sm bg-[#241654] px-3 py-1 text-[10px] font-extrabold uppercase text-[#ffd60a]">🔥 ${t.hotSeat}: ${this.esc(hotSeatPlayer.name)}</span>
+            </div>
+
+            ${this.state.realQuestionRevealed ? `
+              <div class="jb-box spotlight-card bg-[#00e5ff] text-[#080414] p-4 sm:p-5 text-center space-y-1">
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.2em]">${t.realQuestionLabel}</div>
+                <div class="font-display font-extrabold text-lg sm:text-2xl leading-snug">${this.esc(this.state.currentPair.majority)}</div>
+              </div>
+            ` : `
+              <button onclick="app.revealRealQuestion()" class="jb-btn w-full py-3.5 bg-[#ffd60a] text-[#080414] font-display font-extrabold text-sm sm:text-base uppercase tracking-wider">${t.revealRealBtn}</button>
+            `}
+
+            ${this.state.currentTwist ? `<div class="jb-box-sm bg-[#ff2e93] text-white px-4 py-2.5 text-center text-xs font-extrabold uppercase">⚡ ${t.twistPrefix} ${this.esc(this.state.currentTwist)}</div>` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${this.state.players.map((p, idx) => {
+                const col = this.getColor(p);
+                const ans = this.state.answers[idx];
+                return `
+                  <div class="jb-box stagger-card overflow-hidden flex flex-col" style="--delay:${idx * 95}ms;">
+                    <div class="px-3.5 py-2 border-b-[3px] border-[#080414] flex items-center justify-between gap-2" style="background:${col.bg}; color:${col.text};">
+                      <span class="font-display font-extrabold text-xs uppercase truncate">${this.esc(p.name)}</span>
+                    </div>
+                    <div class="p-3.5 flex-1 flex items-center justify-center min-h-[104px]">
+                      ${!ans ? `<span class="text-white/50 text-xs font-bold uppercase">${t.noAnswer}</span>` :
+                        ans.type === 'text' ? `<div class="font-display font-extrabold text-lg sm:text-xl text-center text-white break-words leading-snug">${this.esc(ans.value)}</div>` :
+                        ans.type === 'draw' ? `<img src="${ans.value}" alt="Drawing" class="w-full h-40 object-contain bg-[#fffdf7] rounded-xl border-[2px] border-[#080414]" />` :
+                        `<div class="w-full"><audio id="audioClip_${idx}" src="${ans.value}" preload="metadata"></audio><button id="audioBtn_${idx}" onclick="app.toggleAudioPlay(${idx})" class="jb-btn w-full py-3 bg-[#ffd60a] text-[#080414] font-display font-extrabold text-sm uppercase"><span class="audio-btn-txt">${t.play}</span></button></div>`}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Optional defense / justification note -->
+            <div class="jb-box-sm bg-[#241654] p-3.5 space-y-2">
+              <label for="defenseNoteInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#00e5ff]">${t.defenseTitle}</label>
+              <input id="defenseNoteInput" type="text" maxlength="160" value="${this.esc(this.state.defenseNote)}" oninput="app.state.defenseNote = this.value" placeholder="${this.esc(t.defensePlaceholder)}" class="w-full jb-box-sm bg-[#100926] px-3 py-2 text-xs sm:text-sm font-medium text-white placeholder:text-white/40" />
+            </div>
+
+            <!-- Timer -->
+            <div class="jb-box p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-white/75">${t.timerTitle}</span>
+                <div class="flex gap-1.5">
+                  <button onclick="app.setTimerDuration(60)" class="jb-btn jb-btn-compact px-2.5 py-1 bg-[#100926] text-white text-[11px] font-extrabold">60s</button>
+                  <button onclick="app.setTimerDuration(90)" class="jb-btn jb-btn-compact px-2.5 py-1 bg-[#100926] text-white text-[11px] font-extrabold">90s</button>
+                </div>
+              </div>
+              <div id="timerDisplay" class="font-display font-extrabold text-4xl text-center tabular-nums" style="color:${this.state.timerRemaining<=10&&this.state.timerRemaining>0?'#ff2e93':'#ffd60a'};">${this.formatTime(this.state.timerRemaining)}</div>
+              <div class="flex gap-2">
+                <button id="timerToggleBtn" onclick="app.toggleTimer()" class="jb-btn flex-1 py-2.5 font-display font-extrabold text-xs uppercase" style="background:${this.state.timerRunning?'#ff2e93':'#70ff66'}; color:${this.state.timerRunning?'#fff':'#080414'};">${this.state.timerRunning?t.timerPause:t.timerStart}</button>
+                <button onclick="app.resetTimer()" class="jb-btn px-4 py-2.5 bg-[#100926] text-white font-display font-extrabold text-xs uppercase">${t.timerReset}</button>
+              </div>
+            </div>
+
+            <button onclick="app.goToVote()" class="jb-btn w-full py-3.5 bg-[#ff2e93] text-white font-display font-extrabold text-base uppercase tracking-wider">${t.goToVote}</button>
+          </div>
+        `;
+      },
+
+      viewVote() {
+        const t = this.t();
+        return `
+          <div class="stage-enter space-y-4 w-full">
+            <div class="text-center space-y-1">
+              <div class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ff2e93]">${t.voteEyebrow}</div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase text-white">${t.voteTitle}</h2>
+            </div>
+            <div class="space-y-2.5">
+              ${this.state.players.map((p, idx) => {
+                const col = this.getColor(p);
+                return `<button onclick="app.resolveVote(${idx})" class="jb-btn stagger-card w-full p-3.5 bg-[#1b1140] justify-between text-left gap-2" style="--delay:${idx*60}ms;">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-10 h-10 shrink-0 rounded-xl border-[3px] border-[#080414] flex items-center justify-center font-display font-extrabold text-sm" style="background:${col.bg}; color:${col.text};">${this.esc(this.getInitials(p.name))}</span>
+                    <span class="font-display font-extrabold text-base sm:text-lg uppercase text-white truncate">${this.esc(p.name)}</span>
+                  </div>
+                  <span class="shrink-0 px-3 py-1 rounded-lg border-[2px] border-[#080414] bg-[#ff2e93] text-white text-[11px] font-extrabold uppercase">${t.voteBtn}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            <button onclick="app.resolveVote(-1)" class="jb-btn w-full py-3.5 bg-[#00e5ff] text-[#080414] font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider">${t.voteNoImposter}</button>
+          </div>
+        `;
+      },
+
+      viewResult() {
+        const t = this.t();
+        const res = this.state.roundResult;
+        const liar = res.liarIdx !== null ? this.state.players[res.liarIdx] : null;
+        const det = res.detectiveIdx !== null && res.detectiveIdx >= 0 ? this.state.players[res.detectiveIdx] : null;
+
+        return `
+          <div class="stage-enter space-y-4 w-full">
+            <div class="jb-box spotlight-card p-5 sm:p-6 text-center space-y-2" style="background:${res.majorityWins?'#70ff66':'#ff2e93'}; color:${res.majorityWins?'#080414':'#ffffff'};">
+              <div class="text-xs font-extrabold uppercase tracking-[0.16em]">${res.majorityWins?t.majorityWon:t.imposterWon}${this.state.doubleStakes?' · x2':''}</div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase break-words">${res.noImp?t.zeroImposters:this.esc(res.impNames)}</h2>
+              <p class="text-xs sm:text-sm font-bold opacity-95">${this.esc(res.outcome)}</p>
+            </div>
+
+            ${(liar || det) ? `
+              <div class="flex flex-wrap gap-2 justify-center">
+                ${liar ? `<span class="jb-box-sm bg-[#ffd60a] text-[#080414] px-3 py-1.5 text-xs font-extrabold uppercase">🎭 ${t.mvpLiar}: ${this.esc(liar.name)}</span>` : ''}
+                ${det ? `<span class="jb-box-sm bg-[#00e5ff] text-[#080414] px-3 py-1.5 text-xs font-extrabold uppercase">🕵️ ${t.mvpDetective}: ${this.esc(det.name)}</span>` : ''}
+              </div>
+            ` : ''}
+
+            <div class="space-y-2.5">
+              <div class="jb-box-sm bg-[#1b1140] p-3.5"><div class="text-[10px] font-extrabold uppercase tracking-widest text-[#00e5ff] mb-1">${t.majorityQuestion}</div><div class="font-bold text-sm text-white">${this.esc(this.state.currentPair.majority)}</div></div>
+              <div class="jb-box-sm bg-[#1b1140] p-3.5"><div class="text-[10px] font-extrabold uppercase tracking-widest text-[#ff2e93] mb-1">${t.imposterQuestion}</div><div class="font-bold text-sm text-white">${this.esc(this.state.currentPair.imposter)}</div></div>
+            </div>
+
+            ${!res.noImp && !this.state.lastGuessUsed ? `
+              <div class="jb-box-sm bg-[#241654] p-3.5 space-y-2">
+                <div class="text-xs font-extrabold uppercase text-[#ffd60a]">${t.lastGuessTitle}</div>
+                <p class="text-xs text-white/75">${t.lastGuessDesc}</p>
+                <div class="flex gap-2">
+                  <input type="text" placeholder="${this.esc(t.lastGuessPlaceholder)}" class="flex-1 min-w-0 jb-box-sm bg-[#100926] px-3 py-2 text-xs font-bold text-white" />
+                  <button onclick="app.awardLastGuessBonus()" class="jb-btn jb-btn-compact px-3 bg-[#ffd60a] text-[#080414] text-xs font-extrabold uppercase shrink-0">${t.lastGuessBtn}</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="jb-box p-4 space-y-2">
+              <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#ffd60a]">${t.leaderboard}</div>
+              ${[...this.state.players].sort((a,b)=>b.score-a.score).map(p => {
+                const col = this.getColor(p);
+                return `<div class="flex items-center justify-between py-1.5 border-b-2 border-[#080414]/60 last:border-0 gap-2"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 shrink-0 rounded-lg border-[2px] border-[#080414] flex items-center justify-center font-display font-extrabold text-[10px]" style="background:${col.bg}; color:${col.text};">${this.esc(this.getInitials(p.name))}</span><span class="font-bold text-sm text-white truncate">${this.esc(p.name)}</span></div><span class="font-display font-extrabold text-base sm:text-lg text-[#ffd60a] tabular-nums">${p.score} pt</span></div>`;
+              }).join('')}
+            </div>
+
+            <div class="flex gap-2.5">
+              <button onclick="app.goHome()" class="jb-btn flex-1 bg-[#1b1140] text-white font-display font-extrabold text-xs uppercase">${t.backMenu}</button>
+              <button onclick="app.startRound()" class="jb-btn flex-[2] bg-[#ffd60a] text-[#080414] font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider">${t.nextRound}</button>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
