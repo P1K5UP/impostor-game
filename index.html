@@ -373,8 +373,6 @@
         realQuestionLabel: 'Întrebarea Reală (Majoritatea)',
         twistPrefix: 'Twist:',
         hotSeat: 'HOT SEAT',
-        defenseTitle: 'Apărare / Scuză (opțional)',
-        defensePlaceholder: 'Notează o idee rapidă de apărare după ce afli întrebarea reală...',
         play: '▶ PLAY', pause: '❚❚ PAUSE',
         timerTitle: 'Interogatoriu', timerStart: 'START', timerPause: 'PAUSE', timerReset: 'Reset',
         timesUp: 'TIMPUL A EXPIRAT! VOTAȚI!',
@@ -384,11 +382,6 @@
         majorityWon: 'MAJORITATEA A CÂȘTIGAT!', imposterWon: 'IMPOSTORUL / HAOSUL A CÂȘTIGAT!',
         zeroImposters: '0 IMPOSTORI!',
         majorityQuestion: 'Întrebarea Majorității', imposterQuestion: 'Întrebarea Impostorului',
-        lastGuessTitle: 'Ultima Șansă a Impostorului (Bonus +50 pt)',
-        lastGuessDesc: 'Poți ghici tema întrebării majorității pentru puncte bonus de prestigiu?',
-        lastGuessPlaceholder: 'Ex: somn, pizza, mașini...',
-        lastGuessBtn: 'Acordă +50 pt Bluf',
-        lastGuessAwarded: (name) => `Bonus +50 pt pentru ${name}!`,
         mvpLiar: 'Cel mai bun mincinos',
         mvpDetective: 'Detectiv ascuțit',
         outcomeNoImpCaught: (pts) => `Schema prinsă! 0 impostori. (+${pts} pt fiecare)`,
@@ -411,7 +404,7 @@
         rulesItems: [
           'Fiecare rundă are un mod fix: SCRIE, DESENEAZĂ sau SUNET.',
           'Majoritatea primește întrebarea reală; impostorul primește o întrebare capcană.',
-          'Dezvăluirea este staggerată—folosește cardul de Alibi și cronometrul.',
+          'Dezvăluirea este staggerată—folosește cronometrul.',
           'La final, impostorul poate încerca un bluf bonus (+50 pt).'
         ],
         backMenu: 'Meniu', nextRound: 'Runda Următoare ▶',
@@ -428,7 +421,7 @@
         docTitle: 'Imposter Question — Party Game',
         brandTop: 'Imposter', brandBottom: 'Question',
         badgeHero: 'Jackbox-Style · Pass & Play',
-        heroDesc: 'Answer in the forced mode, prepare your defense, and catch the imposter.',
+        heroDesc: 'Answer in the assigned mode and catch the imposter.',
         footer: 'Pass & Play · Write · Draw · Sound',
         btnHistory: 'History', btnScores: 'Scores', btnAddPrompt: '+ Prompt', btnRules: 'Rules',
         btnClose: 'Close', btnDone: 'Done', btnReset: 'Reset', btnClear: 'Clear',
@@ -474,8 +467,6 @@
         realQuestionLabel: 'Real Question (Majority)',
         twistPrefix: 'Twist:',
         hotSeat: 'HOT SEAT',
-        defenseTitle: 'Defense / Justification (optional)',
-        defensePlaceholder: 'Jot down a quick excuse once the real question is revealed...',
         play: '▶ PLAY', pause: '❚❚ PAUSE',
         timerTitle: 'Interrogation', timerStart: 'START', timerPause: 'PAUSE', timerReset: 'Reset',
         timesUp: 'TIME IS UP! VOTE!',
@@ -485,11 +476,6 @@
         majorityWon: 'MAJORITY WINS!', imposterWon: 'IMPOSTER / CHAOS WINS!',
         zeroImposters: '0 IMPOSTERS!',
         majorityQuestion: 'Majority Question', imposterQuestion: 'Imposter Question',
-        lastGuessTitle: 'Imposter Last Guess (+50 pt Bonus)',
-        lastGuessDesc: 'Guess the majority topic for a bragging-rights bonus?',
-        lastGuessPlaceholder: 'e.g. sleep, pizza, cars...',
-        lastGuessBtn: 'Award +50 pt Bluff',
-        lastGuessAwarded: (name) => `+50 pt bonus for ${name}!`,
         mvpLiar: 'Best Liar',
         mvpDetective: 'Sharp Detective',
         outcomeNoImpCaught: (pts) => `Nailed it! 0 imposters. (+${pts} pts each)`,
@@ -512,7 +498,7 @@
         rulesItems: [
           'Every round forces ONE mode: WRITE, DRAW, or SOUND.',
           'Majority gets the real prompt; imposter gets a decoy.',
-          'Cards stagger in on reveal—use the Alibi card & timer.',
+          'Cards stagger in on reveal—use the timer.',
           'After voting, the imposter can bluff a +50 pt bonus.'
         ],
         backMenu: 'Menu', nextRound: 'Next Round ▶',
@@ -553,14 +539,14 @@
         audioUnsupported: 'Sin audio. ¡Hazlo en vivo!', audioDenied: 'Micro denegado. ¡En vivo!', audioLiveLabel: '🔊 (EN VIVO)',
         submitAnswer: 'Enviar Respuesta', showtime: '¡Showtime!', allAnswers: 'Respuestas de Todos', noAnswer: 'Sin respuesta',
         realQuestionLabel: 'Pregunta Real (Mayoría)', twistPrefix: 'Reto:',
-        hotSeat: 'EN EL BANQUILLO', defenseTitle: 'Defensa / Justificación (opcional)', defensePlaceholder: 'Anota una excusa rápida al ver la pregunta real...',
+        hotSeat: 'EN EL BANQUILLO', defenseTitle: 'Defensa / Justificación (opcional)',
         play: '▶ PLAY', pause: '❚❚ PAUSE', timerTitle: 'Interrogatorio', timerStart: 'INICIAR', timerPause: 'PAUSA', timerReset: 'Reiniciar',
         timesUp: '¡TIEMPO! ¡A VOTAR!', goToVote: 'Ir a Votar →',
         voteEyebrow: 'Decisión', voteTitle: '¿Quién es el Impostor?', voteBtn: 'Votar', voteNoImposter: 'Sin Impostor',
         majorityWon: '¡GANA LA MAYORÍA!', imposterWon: '¡GANA EL IMPOSTOR!', zeroImposters: '¡0 IMPOSTORES!',
         majorityQuestion: 'Pregunta Mayoría', imposterQuestion: 'Pregunta Impostor',
-        lastGuessTitle: 'Último Bluf (+50 pt Bonus)', lastGuessDesc: '¿Adivinas el tema de la mayoría?',
-        lastGuessPlaceholder: 'Ej: sueño, pizza...', lastGuessBtn: 'Dar +50 pt', lastGuessAwarded: (n) => `+50 pt para ${n}!`,
+        lastGuessTitle: 'Último Bluf (+50 pt Bonus)',
+        lastGuessPlaceholder: 'Ej: sueño, pizza...', lastGuessBtn: 'Dar +50 pt',
         mvpLiar: 'Mejor Mentiroso', mvpDetective: 'Detective Fino',
         outcomeNoImpCaught: (pts) => `¡Bien visto! 0 impostores. (+${pts} pts)`,
         outcomeNoImpMissed: (pts) => `¡Engañados! (+${pts} pts)`,
@@ -578,7 +564,6 @@
         rulesItems: ['Cada ronda fija un modo: Escribe, Dibuja o Sonido.', 'El impostor recibe la pregunta trampa.', 'Usa el temporizador y la coartada.', 'Al final, +50 pt extra por bluf.'],
         backMenu: 'Menú', nextRound: 'Siguiente ▶',
         twists: ['¡Máx 5 palabras!', '¡Prohibido "NO"!', '¡Orden inverso!', '¡Voto en 15s!', '¡Sin señalar!', '¡Sonríe siempre!'],
-        alibis: ['“Claramente metafórico.”', '“Chiste interno.”', '“Lo leí rápido pero vale.”', '“Suena muy real.”'],
       },
       fr: {
         docTitle: "La Question de l'Imposteur — Party Game",
@@ -608,14 +593,14 @@
         audioUnsupported: 'Audio indispo.', audioDenied: 'Micro refusé.', audioLiveLabel: '🔊 (LIVE)',
         submitAnswer: 'Valider', showtime: 'Showtime !', allAnswers: 'Toutes les Réponses', noAnswer: 'Vide',
         realQuestionLabel: 'Vraie Question', twistPrefix: 'Défi :',
-        hotSeat: 'SELLETTE', defenseTitle: 'Défense / Justification (optionnel)', defensePlaceholder: 'Note une excuse rapide après révélation...',
+        hotSeat: 'SELLETTE', defenseTitle: 'Défense / Justification (optionnel)',
         play: '▶ PLAY', pause: '❚❚ PAUSE', timerTitle: 'Chrono', timerStart: 'START', timerPause: 'PAUSE', timerReset: 'Reset',
         timesUp: 'TEMPS ÉCOULÉ !', goToVote: 'Voter →',
         voteEyebrow: 'Vote', voteTitle: "Qui est l'Imposteur ?", voteBtn: 'Voter', voteNoImposter: 'Aucun Imposteur',
         majorityWon: 'MAJORITÉ GAGNE !', imposterWon: 'IMPOSTEUR GAGNE !', zeroImposters: '0 IMPOSTEUR !',
         majorityQuestion: 'Majorité', imposterQuestion: 'Imposteur',
-        lastGuessTitle: 'Bonus Bluff (+50 pt)', lastGuessDesc: 'Devine le thème principal.',
-        lastGuessPlaceholder: 'Ex: sommeil, pizza...', lastGuessBtn: '+50 pt', lastGuessAwarded: (n) => `+50 pt ${n} !`,
+        lastGuessTitle: 'Bonus Bluff (+50 pt)',
+        lastGuessPlaceholder: 'Ex: sommeil, pizza...', lastGuessBtn: '+50 pt',
         mvpLiar: 'Meilleur Bluff', mvpDetective: 'Détective',
         outcomeNoImpCaught: (pts) => `Bien joué ! (+${pts} pts)`, outcomeNoImpMissed: (pts) => `Piégés ! (+${pts} pts)`,
         outcomeCaught: (name, pts) => `${name} démasqué ! (+${pts} pts)`, outcomeChaosWrong: (name) => `CHAOS ! ${name}.`,
@@ -631,7 +616,6 @@
         rulesItems: ['Mode fixe par manche.', 'Fausse question pour l’imposteur.', 'Utilise le chrono.', 'Bonus +50 pt possible.'],
         backMenu: 'Menu', nextRound: 'Suivante ▶',
         twists: ['Max 5 mots !', 'Sans "NON" !', 'Ordre inverse !', 'Vote 15s !', 'Sans pointer !', 'Sourire obligatoire !'],
-        alibis: ['“Métaphore.”', '“Private joke.”', '“Lu en diagonale.”', '“Très logique.”'],
       },
       de: {
         docTitle: 'Die Hochstapler-Frage — Party Game',
@@ -661,14 +645,14 @@
         audioUnsupported: 'Kein Audio.', audioDenied: 'Mikro aus.', audioLiveLabel: '🔊 (LIVE)',
         submitAnswer: 'Senden', showtime: 'Showtime!', allAnswers: 'Alle Antworten', noAnswer: 'Leer',
         realQuestionLabel: 'Echte Frage', twistPrefix: 'Twist:',
-        hotSeat: 'HOT SEAT', defenseTitle: 'Verteidigung / Begründung (optional)', defensePlaceholder: 'Kurze Ausrede nach der Enthüllung notieren...',
+        hotSeat: 'HOT SEAT', defenseTitle: 'Verteidigung / Begründung (optional)',
         play: '▶ PLAY', pause: '❚❚ PAUSE', timerTitle: 'Timer', timerStart: 'START', timerPause: 'PAUSE', timerReset: 'Reset',
         timesUp: 'ZEIT UM!', goToVote: 'Wählen →',
         voteEyebrow: 'Wahl', voteTitle: 'Wer ist es?', voteBtn: 'Wählen', voteNoImposter: 'Keiner',
         majorityWon: 'MEHRHEIT GEWINNT!', imposterWon: 'HOCHSTAPLER GEWINNT!', zeroImposters: '0 SPIELER!',
         majorityQuestion: 'Mehrheit', imposterQuestion: 'Hochstapler',
-        lastGuessTitle: 'Bonus-Bluff (+50 Pkt)', lastGuessDesc: 'Thema erraten?',
-        lastGuessPlaceholder: 'z.B. Schlaf...', lastGuessBtn: '+50 Pkt', lastGuessAwarded: (n) => `+50 Pkt ${n}!`,
+        lastGuessTitle: 'Bonus-Bluff (+50 Pkt)',
+        lastGuessPlaceholder: 'z.B. Schlaf...', lastGuessBtn: '+50 Pkt',
         mvpLiar: 'Bester Bluff', mvpDetective: 'Detektiv',
         outcomeNoImpCaught: (pts) => `Stark! (+${pts} Pkt)`, outcomeNoImpMissed: (pts) => `Reingelegt! (+${pts} Pkt)`,
         outcomeCaught: (name, pts) => `${name} erwischt! (+${pts} Pkt)`, outcomeChaosWrong: (name) => `CHAOS! ${name}.`,
@@ -684,7 +668,6 @@
         rulesItems: ['Fester Modus.', 'Tarnfrage.', 'Timer nutzen.', '+50 Pkt Bonus möglich.'],
         backMenu: 'Menü', nextRound: 'Weiter ▶',
         twists: ['Max 5 Wörter!', 'Kein „NEIN”!', 'Rückwärts!', '15s Wahl!', 'Nicht zeigen!', 'Lächeln!'],
-        alibis: ['“Metapher.”', '“Insider.”', '“Überflogen.”', '“Passt doch.”'],
       },
       pt: {
         docTitle: 'A Pergunta do Impostor — Party Game',
@@ -714,14 +697,14 @@
         audioUnsupported: 'Sem áudio.', audioDenied: 'Micro bloqueado.', audioLiveLabel: '🔊 (AO VIVO)',
         submitAnswer: 'Enviar', showtime: 'Showtime!', allAnswers: 'Respostas', noAnswer: 'Vazio',
         realQuestionLabel: 'Pergunta Real', twistPrefix: 'Desafio:',
-        hotSeat: 'EM CIMA', defenseTitle: 'Defesa / Justificação (opcional)', defensePlaceholder: 'Anota uma desculpa rápida após a revelação...',
+        hotSeat: 'EM CIMA', defenseTitle: 'Defesa / Justificação (opcional)',
         play: '▶ PLAY', pause: '❚❚ PAUSE', timerTitle: 'Temporizador', timerStart: 'INICIAR', timerPause: 'PAUSA', timerReset: 'Repor',
         timesUp: 'TEMPO!', goToVote: 'Votar →',
         voteEyebrow: 'Voto', voteTitle: 'Quem é o Impostor?', voteBtn: 'Votar', voteNoImposter: 'Sem Impostor',
         majorityWon: 'MAIORIA VENCE!', imposterWon: 'IMPOSTOR VENCE!', zeroImposters: '0 IMPOSTORES!',
         majorityQuestion: 'Maioria', imposterQuestion: 'Impostor',
-        lastGuessTitle: 'Bónus Bluff (+50 pt)', lastGuessDesc: 'Adivinhas o tema?',
-        lastGuessPlaceholder: 'Ex: sono, pizza...', lastGuessBtn: '+50 pt', lastGuessAwarded: (n) => `+50 pt ${n}!`,
+        lastGuessTitle: 'Bónus Bluff (+50 pt)',
+        lastGuessPlaceholder: 'Ex: sono, pizza...', lastGuessBtn: '+50 pt',
         mvpLiar: 'Melhor Bluff', mvpDetective: 'Detetive',
         outcomeNoImpCaught: (pts) => `Boa! (+${pts} pts)`, outcomeNoImpMissed: (pts) => `Enganados! (+${pts} pts)`,
         outcomeCaught: (name, pts) => `${name} apanhado! (+${pts} pts)`, outcomeChaosWrong: (name) => `CAOS! ${name}.`,
@@ -770,7 +753,47 @@
         { type: 'audio', category: 'audio', majority: 'Imită sunetul unei mașini care nu pornește.', imposter: 'Imită sunetul tău când vezi un gândac.' },
         { type: 'audio', category: 'audio', majority: 'Scoate sunetul când te lovești la degetul mic.', imposter: 'Scoate sunetul unui strănut abținut.' },
         { type: 'audio', category: 'audio', majority: 'Imită o alarmă enervantă de dimineață.', imposter: 'Imită un râs fals.' },
-        { type: 'audio', category: 'audio', majority: 'Imită sunetul când deschizi o șampanie.', imposter: 'Imită sunetul unei căzături pe gheață.' }
+        { type: 'audio', category: 'audio', majority: 'Imită sunetul când deschizi o șampanie.', imposter: 'Imită sunetul unei căzături pe gheață.' },
+        { type: 'text', category: 'spicy', majority: 'Ce lucru mic îți poate schimba complet dispoziția într-o zi?', imposter: 'Ce lucru mic îți poate strica complet dispoziția într-o zi?' },
+        { type: 'text', category: 'spicy', majority: 'Ce activitate ți se pare mai relaxantă decât pare?', imposter: 'Ce activitate ți se pare mai obositoare decât pare?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai alege pentru o seară spontană: oraș sau natură?', imposter: 'Ce ai alege pentru o zi planificată: oraș sau natură?' },
+        { type: 'text', category: 'spicy', majority: 'Ce obicei ai vrea să păstrezi toată viața?', imposter: 'Ce obicei ai vrea să schimbi în următorul an?' },
+        { type: 'text', category: 'spicy', majority: 'Ce calitate observi prima dată la un om?', imposter: 'Ce defect observi prima dată la un om?' },
+        { type: 'text', category: 'spicy', majority: 'Ce obiect ai lua cu tine într-o călătorie lungă?', imposter: 'Ce obiect ai lăsa acasă într-o călătorie lungă?' },
+        { type: 'text', category: 'spicy', majority: 'Ce sunet îți dă instant o stare bună?', imposter: 'Ce sunet îți atrage instant atenția?' },
+        { type: 'text', category: 'spicy', majority: 'Ce miros îți amintește de copilărie?', imposter: 'Ce gust îți amintește de copilărie?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai prefera să înveți într-o lună?', imposter: 'Ce ai prefera să poți face fără să înveți?' },
+        { type: 'text', category: 'spicy', majority: 'Ce lucru merită făcut încet?', imposter: 'Ce lucru merită făcut imediat?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai schimba la camera ta ca să fie mai primitoare?', imposter: 'Ce ai schimba la camera ta ca să fie mai practică?' },
+        { type: 'text', category: 'spicy', majority: 'Ce fel de vacanță te încarcă cu energie?', imposter: 'Ce fel de vacanță te ajută să te deconectezi?' },
+        { type: 'text', category: 'spicy', majority: 'Ce detaliu face o conversație memorabilă?', imposter: 'Ce detaliu face o conversație incomodă?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai păstra dintr-o zi perfectă?', imposter: 'Ce ai elimina dintr-o zi perfectă?' },
+        { type: 'text', category: 'spicy', majority: 'Ce activitate ai face fără să te uiți la ceas?', imposter: 'Ce activitate te face să verifici des ceasul?' },
+        { type: 'text', category: 'spicy', majority: 'Ce alegere spontană ți-a ieșit bine?', imposter: 'Ce alegere atent planificată ți-a ieșit bine?' },
+        { type: 'text', category: 'spicy', majority: 'Ce te convinge să încerci un restaurant nou?', imposter: 'Ce te convinge să revii la un restaurant?' },
+        { type: 'text', category: 'spicy', majority: 'Ce lucru ai vrea să fie mai simplu în viața de zi cu zi?', imposter: 'Ce lucru ai vrea să fie mai interesant în viața de zi cu zi?' },
+        { type: 'text', category: 'spicy', majority: 'Ce personaj fictiv ar fi un coleg bun?', imposter: 'Ce personaj fictiv ar fi un vecin bun?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai face dacă ai avea o oră liberă neașteptată?', imposter: 'Ce ai face dacă ai avea o zi liberă neașteptată?' },
+        { type: 'text', category: 'spicy', majority: 'Ce te face să ai încredere într-un plan?', imposter: 'Ce te face să renunți la un plan?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai prefera să gătești pentru prieteni?', imposter: 'Ce ai prefera să comanzi pentru prieteni?' },
+        { type: 'text', category: 'spicy', majority: 'Ce regulă nescrisă ar trebui respectată în grup?', imposter: 'Ce regulă nescrisă e exagerată în grup?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai vrea să poți repara singur?', imposter: 'Ce ai vrea să poți construi singur?' },
+        { type: 'text', category: 'spicy', majority: 'Ce îți place să observi când ajungi într-un loc nou?', imposter: 'Ce îți place să descoperi când ajungi într-un loc nou?' },
+        { type: 'text', category: 'spicy', majority: 'Ce lucru banal ți se pare surprinzător de satisfăcător?', imposter: 'Ce lucru banal ți se pare surprinzător de enervant?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai alege pentru un drum de trei ore: muzică sau podcast?', imposter: 'Ce ai alege pentru un drum de trei ore: liniște sau conversație?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai vrea să afli despre viitorul tău?', imposter: 'Ce ai vrea să uiți despre trecutul tău?' },
+        { type: 'text', category: 'spicy', majority: 'Ce te face să simți că ești într-un loc familiar?', imposter: 'Ce te face să simți că ești într-un loc complet nou?' },
+        { type: 'text', category: 'spicy', majority: 'Ce lucru ai face mai des dacă ar dura doar cinci minute?', imposter: 'Ce lucru ai face mai rar dacă ar dura o oră?' },
+        { type: 'text', category: 'spicy', majority: 'Ce tip de umor funcționează cel mai bine într-un grup?', imposter: 'Ce tip de poveste funcționează cel mai bine într-un grup?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai vrea să primești cadou fără ocazie?', imposter: 'Ce ai vrea să oferi cadou fără ocazie?' },
+        { type: 'text', category: 'spicy', majority: 'Ce alegere spune multe despre gusturile cuiva?', imposter: 'Ce alegere spune multe despre prioritățile cuiva?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai face ca să faci o zi obișnuită specială?', imposter: 'Ce ai face ca să faci o zi specială memorabilă?' },
+        { type: 'text', category: 'spicy', majority: 'Ce loc din oraș ai arăta unui vizitator?', imposter: 'Ce loc din oraș ai evita să arăți unui vizitator?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai prefera să rezolvi printr-un mesaj?', imposter: 'Ce ai prefera să rezolvi față în față?' },
+        { type: 'text', category: 'spicy', majority: 'Ce lucru îți dă impresia că cineva e organizat?', imposter: 'Ce lucru îți dă impresia că cineva e creativ?' },
+        { type: 'text', category: 'spicy', majority: 'Ce ai alege să repeți dintr-o experiență bună?', imposter: 'Ce ai alege să schimbi dintr-o experiență bună?' },
+        { type: 'text', category: 'spicy', majority: 'Ce obiect din casă are cea mai interesantă poveste?', imposter: 'Ce obiect din casă e cel mai util?' },
+        { type: 'text', category: 'spicy', majority: 'Ce te face să rămâi într-o conversație?', imposter: 'Ce te face să schimbi subiectul într-o conversație?' },
       ],
       en: [
         { type: 'text', category: 'numbers', majority: 'How many hours could you survive without your phone?', imposter: 'How many hours did you sleep last night?' },
@@ -798,39 +821,55 @@
         { type: 'audio', category: 'audio', majority: 'Imitate a car that refuses to start.', imposter: 'Imitate the sound you make seeing a giant bug.' },
         { type: 'audio', category: 'audio', majority: 'Make the sound of stubbing your pinky toe.', imposter: 'Make the sound of holding back a sneeze.' },
         { type: 'audio', category: 'audio', majority: 'Imitate an annoying morning alarm.', imposter: 'Imitate a fake laugh.' },
-        { type: 'audio', category: 'audio', majority: 'Imitate popping a champagne bottle.', imposter: 'Imitate slipping on ice.' }
+        { type: 'audio', category: 'audio', majority: 'Imitate popping a champagne bottle.', imposter: 'Imitate slipping on ice.' },
+        { type: 'text', category: 'spicy', majority: 'What small thing can completely improve your mood?', imposter: 'What small thing can completely ruin your mood?' },
+        { type: 'text', category: 'spicy', majority: 'What activity feels more relaxing than it looks?', imposter: 'What activity feels more tiring than it looks?' },
+        { type: 'text', category: 'spicy', majority: 'For a spontaneous evening, would you choose the city or nature?', imposter: 'For a planned day, would you choose the city or nature?' },
+        { type: 'text', category: 'spicy', majority: 'What habit would you keep for life?', imposter: 'What habit would you change this year?' },
+        { type: 'text', category: 'spicy', majority: 'What quality do you notice first in someone?', imposter: 'What flaw do you notice first in someone?' },
+        { type: 'text', category: 'spicy', majority: 'What item would you take on a long trip?', imposter: 'What item would you leave behind on a long trip?' },
+        { type: 'text', category: 'spicy', majority: 'What sound instantly puts you in a good mood?', imposter: 'What sound instantly grabs your attention?' },
+        { type: 'text', category: 'spicy', majority: 'What smell reminds you of childhood?', imposter: 'What taste reminds you of childhood?' },
+        { type: 'text', category: 'spicy', majority: 'What would you like to learn in a month?', imposter: 'What would you like to be able to do without learning?' },
+        { type: 'text', category: 'spicy', majority: 'What is worth doing slowly?', imposter: 'What is worth doing immediately?' },
+        { type: 'text', category: 'spicy', majority: 'What would make your room feel more welcoming?', imposter: 'What would make your room more practical?' },
+        { type: 'text', category: 'spicy', majority: 'What kind of holiday gives you energy?', imposter: 'What kind of holiday helps you disconnect?' },
+        { type: 'text', category: 'spicy', majority: 'What makes a conversation memorable?', imposter: 'What makes a conversation awkward?' },
+        { type: 'text', category: 'spicy', majority: 'What would you keep from a perfect day?', imposter: 'What would you remove from a perfect day?' },
+        { type: 'text', category: 'spicy', majority: 'What activity makes you forget to check the time?', imposter: 'What activity makes you check the time often?' },
+        { type: 'text', category: 'spicy', majority: 'What spontaneous choice worked out well?', imposter: 'What carefully planned choice worked out well?' },
+        { type: 'text', category: 'spicy', majority: 'What makes you try a new restaurant?', imposter: 'What makes you return to a restaurant?' },
+        { type: 'text', category: 'spicy', majority: 'What would you make simpler in everyday life?', imposter: 'What would you make more interesting in everyday life?' },
+        { type: 'text', category: 'spicy', majority: 'Which fictional character would make a good coworker?', imposter: 'Which fictional character would make a good neighbour?' },
+        { type: 'text', category: 'spicy', majority: 'What would you do with an unexpected free hour?', imposter: 'What would you do with an unexpected free day?' },
+        { type: 'text', category: 'spicy', majority: 'What makes you trust a plan?', imposter: 'What makes you abandon a plan?' },
+        { type: 'text', category: 'spicy', majority: 'What would you cook for friends?', imposter: 'What would you order for friends?' },
+        { type: 'text', category: 'spicy', majority: 'What unwritten group rule should everyone follow?', imposter: 'What unwritten group rule is overrated?' },
+        { type: 'text', category: 'spicy', majority: 'What would you like to be able to repair yourself?', imposter: 'What would you like to be able to build yourself?' },
+        { type: 'text', category: 'spicy', majority: 'What do you notice when arriving somewhere new?', imposter: 'What do you like discovering when arriving somewhere new?' },
+        { type: 'text', category: 'spicy', majority: 'What ordinary thing feels surprisingly satisfying?', imposter: 'What ordinary thing feels surprisingly annoying?' },
+        { type: 'text', category: 'spicy', majority: 'For a three-hour trip, music or a podcast?', imposter: 'For a three-hour trip, silence or conversation?' },
+        { type: 'text', category: 'spicy', majority: 'What would you like to know about your future?', imposter: 'What would you like to forget about your past?' },
+        { type: 'text', category: 'spicy', majority: 'What makes a place feel familiar?', imposter: 'What makes a place feel completely new?' },
+        { type: 'text', category: 'spicy', majority: 'What would you do more often if it took five minutes?', imposter: 'What would you do less often if it took an hour?' },
+        { type: 'text', category: 'spicy', majority: 'What kind of humour works best in a group?', imposter: 'What kind of story works best in a group?' },
+        { type: 'text', category: 'spicy', majority: 'What would you like to receive as a no-occasion gift?', imposter: 'What would you like to give as a no-occasion gift?' },
+        { type: 'text', category: 'spicy', majority: "What choice reveals someone's taste?", imposter: "What choice reveals someone's priorities?" },
+        { type: 'text', category: 'spicy', majority: 'How would you make an ordinary day special?', imposter: 'How would you make a special day memorable?' },
+        { type: 'text', category: 'spicy', majority: 'What place in town would you show a visitor?', imposter: 'What place in town would you avoid showing a visitor?' },
+        { type: 'text', category: 'spicy', majority: 'What would you rather solve by text?', imposter: 'What would you rather solve face to face?' },
+        { type: 'text', category: 'spicy', majority: 'What makes someone seem organised?', imposter: 'What makes someone seem creative?' },
+        { type: 'text', category: 'spicy', majority: 'What would you repeat from a good experience?', imposter: 'What would you change from a good experience?' },
+        { type: 'text', category: 'spicy', majority: 'Which item at home has the most interesting story?', imposter: 'Which item at home is the most useful?' },
+        { type: 'text', category: 'spicy', majority: 'What makes you stay in a conversation?', imposter: 'What makes you change the subject?' },
       ]
     };
 
-    // Build 60+ unique pairs per language cleanly by combining core pairs with localized variations
+    // Use real distinct prompts; do not inflate the pool with cosmetic suffix duplicates.
     const QUESTIONS_BY_LANG = {};
     Object.keys(I18N).forEach(lang => {
       const base = CORE_PAIRS[lang] || CORE_PAIRS.en;
-      const list = [];
-      const suffixes = {
-        ro: ['(varianta rapidă)', '(în 3 cuvinte)', '(cu stil)'],
-        en: ['(quick take)', '(3 words)', '(with style)'],
-        es: ['(rápido)', '(3 palabras)', '(con estilo)'],
-        fr: ['(rapide)', '(3 mots)', '(avec style)'],
-        de: ['(kurz)', '(3 Wörter)', '(mit Stil)'],
-        pt: ['(rápido)', '(3 palavras)', '(com estilo)']
-      }[lang] || ['(v2)', '(v3)', '(v4)'];
-
-      for (let i = 0; i < 3; i++) {
-        base.forEach((q, idx) => {
-          if (i === 0) {
-            list.push({ ...q });
-          } else {
-            const s = suffixes[i - 1];
-            list.push({
-              ...q,
-              majority: `${q.majority} ${s}`,
-              imposter: `${q.imposter} ${s}`
-            });
-          }
-        });
-      }
-      QUESTIONS_BY_LANG[lang] = list;
+      QUESTIONS_BY_LANG[lang] = [...base];
     });
 
     const PLAYER_COLORS = [
@@ -853,9 +892,9 @@
         transitioning: false,
         screen: 'setup',
         players: [
-          { id: 1, name: 'Jucător 1', score: 0, colorIdx: 0 },
-          { id: 2, name: 'Jucător 2', score: 0, colorIdx: 1 },
-          { id: 3, name: 'Jucător 3', score: 0, colorIdx: 2 }
+          { id: 1, name: 'Jucător 1', score: 0, colorIdx: 0, imposterCount: 0 },
+          { id: 2, name: 'Jucător 2', score: 0, colorIdx: 1, imposterCount: 0 },
+          { id: 3, name: 'Jucător 3', score: 0, colorIdx: 2, imposterCount: 0 }
         ],
         mode: 'classic',
         filter: 'all',
@@ -868,12 +907,12 @@
 
         currentPair: null,
         currentTwist: null,
-        defenseNote: '',
         imposterIndices: [],
         activePlayerIndex: 0,
         answers: [],
+        votes: [],
+        voteTurn: 0,
         realQuestionRevealed: false,
-        lastGuessUsed: false,
 
         timerDuration: 90,
         timerRemaining: 90,
@@ -935,6 +974,7 @@
           if (p) {
             const parsed = JSON.parse(p);
             if (Array.isArray(parsed) && parsed.length >= 3 && parsed.length <= 6) this.state.players = parsed;
+          this.state.players.forEach(p => { p.imposterCount = Number(p.imposterCount) || 0; });
           }
           const c = localStorage.getItem('jb_imp_custom_v3');
           if (c) { const v = JSON.parse(c); this.state.customQuestions = Array.isArray(v) ? v.filter(q => q && ['text','draw','audio'].includes(q.type) && typeof q.majority === 'string' && typeof q.imposter === 'string') : []; }
@@ -1208,7 +1248,7 @@
         let colorIdx = 0;
         for (let i = 0; i < PLAYER_COLORS.length; i++) { if (!used.has(i)) { colorIdx = i; break; } }
         const n = this.state.players.length + 1;
-        this.state.players.push({ id: Date.now(), name: this.t().playerPlaceholder(n), score: 0, colorIdx });
+        this.state.players.push({ id: Date.now(), name: this.t().playerPlaceholder(n), score: 0, colorIdx, imposterCount: 0 });
         this.persist();
         this.render();
       },
@@ -1252,23 +1292,31 @@
 
         const count = this.state.players.length;
         const imps = [];
-        if (this.state.mode === 'classic') imps.push(Math.floor(Math.random() * count));
-        else if (this.state.mode === 'chaos') { if (Math.random() >= 0.25) imps.push(Math.floor(Math.random() * count)); }
-        else {
-          const target = count >= 4 ? 2 : 1;
-          while (imps.length < target) {
-            const pick = Math.floor(Math.random() * count);
-            if (!imps.includes(pick)) imps.push(pick);
+        const pickFair = (excluded = []) => {
+          const candidates = this.state.players.map((p, i) => ({ i, n: Number(p.imposterCount) || 0 })).filter(x => !excluded.includes(x.i));
+          const min = Math.min(...candidates.map(x => x.n));
+          const fair = candidates.filter(x => x.n === min);
+          return fair[Math.floor(Math.random() * fair.length)].i;
+        };
+        if (this.state.mode === 'classic') imps.push(pickFair());
+        else if (this.state.mode === 'chaos') {
+          if (Math.random() < 0.5) {
+            imps.push(pickFair());
+            while (imps.length < 3) imps.push(pickFair(imps));
           }
+        } else {
+          const target = count >= 4 ? 2 : 1;
+          while (imps.length < target) imps.push(pickFair(imps));
         }
+        imps.forEach(i => { this.state.players[i].imposterCount = (Number(this.state.players[i].imposterCount) || 0) + 1; });
         this.state.imposterIndices = imps;
         this.state.currentTwist = this.state.enableTwists ? t.twists[Math.floor(Math.random() * t.twists.length)] : null;
-        this.state.defenseNote = '';
 
         this.state.activePlayerIndex = 0;
         this.state.answers = new Array(count).fill(null);
+        this.state.votes = [];
+        this.state.voteTurn = 0;
         this.state.realQuestionRevealed = false;
-        this.state.lastGuessUsed = false;
         this.state.roundResult = null;
         this.stopTimer();
         this.state.timerRemaining = this.state.timerDuration;
@@ -1486,7 +1534,21 @@
         } else { audio.pause(); btn.querySelector('.audio-btn-txt').textContent = t.play; }
       },
 
-      goToVote() { SoundFX.lock(); this.stopTimer(); this.transitionTo('vote'); },
+      goToVote() { SoundFX.lock(); this.stopTimer(); this.state.votes = []; this.state.voteTurn = 0; this.transitionTo('vote'); },
+
+      castVote(accusedIdx) {
+        this.state.votes.push(accusedIdx);
+        if (this.state.votes.length >= this.state.players.length) {
+          const counts = new Map();
+          this.state.votes.forEach(v => counts.set(v, (counts.get(v) || 0) + 1));
+          const max = Math.max(...counts.values());
+          const tied = [...counts.entries()].filter(([, n]) => n === max).map(([v]) => v);
+          this.resolveVote(tied[Math.floor(Math.random() * tied.length)]);
+          return;
+        }
+        this.state.voteTurn++;
+        this.render();
+      },
 
       resolveVote(accusedIdx) {
         const t = this.t();
@@ -1526,17 +1588,6 @@
         this.state.roundResult = { majorityWins, outcome, impNames, noImp, liarIdx, detectiveIdx };
         SoundFX.win();
         this.transitionTo('result');
-      },
-
-      awardLastGuessBonus() {
-        if (this.state.lastGuessUsed || !this.state.imposterIndices.length) return;
-        const idx = this.state.imposterIndices[0];
-        this.state.players[idx].score += 50;
-        this.state.lastGuessUsed = true;
-        this.persist();
-        SoundFX.win();
-        this.toast(this.t().lastGuessAwarded(this.state.players[idx].name));
-        this.render();
       },
 
       // =========================================================================
@@ -1784,12 +1835,6 @@
               }).join('')}
             </div>
 
-            <!-- Optional defense / justification note -->
-            <div class="jb-box-sm bg-[#241654] p-3.5 space-y-2">
-              <label for="defenseNoteInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#00e5ff]">${t.defenseTitle}</label>
-              <input id="defenseNoteInput" type="text" maxlength="160" value="${this.esc(this.state.defenseNote)}" oninput="app.state.defenseNote = this.value" placeholder="${this.esc(t.defensePlaceholder)}" class="w-full jb-box-sm bg-[#100926] px-3 py-2 text-xs sm:text-sm font-medium text-white placeholder:text-white/40" />
-            </div>
-
             <!-- Timer -->
             <div class="jb-box p-4 space-y-2.5">
               <div class="flex items-center justify-between">
@@ -1813,25 +1858,24 @@
 
       viewVote() {
         const t = this.t();
+        const voter = this.state.players[this.state.voteTurn];
         return `
           <div class="stage-enter space-y-4 w-full">
             <div class="text-center space-y-1">
-              <div class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ff2e93]">${t.voteEyebrow}</div>
-              <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase text-white">${t.voteTitle}</h2>
+              <div class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ff2e93]">Vot individual · ${this.state.voteTurn + 1}/${this.state.players.length}</div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase text-white">${this.esc(voter.name)}, votează în secret</h2>
+              <p class="text-xs font-bold text-white/65">Pasează telefonul următorului jucător după vot. Voturile nu se afișează.</p>
             </div>
             <div class="space-y-2.5">
               ${this.state.players.map((p, idx) => {
                 const col = this.getColor(p);
-                return `<button onclick="app.resolveVote(${idx})" class="jb-btn stagger-card w-full p-3.5 bg-[#1b1140] justify-between text-left gap-2" style="--delay:${idx*60}ms;">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-10 h-10 shrink-0 rounded-xl border-[3px] border-[#080414] flex items-center justify-center font-display font-extrabold text-sm" style="background:${col.bg}; color:${col.text};">${this.esc(this.getInitials(p.name))}</span>
-                    <span class="font-display font-extrabold text-base sm:text-lg uppercase text-white truncate">${this.esc(p.name)}</span>
-                  </div>
+                return `<button onclick="app.castVote(${idx})" class="jb-btn stagger-card w-full p-3.5 bg-[#1b1140] justify-between text-left gap-2" style="--delay:${idx*40}ms;">
+                  <div class="flex items-center gap-3 min-w-0"><span class="w-10 h-10 shrink-0 rounded-xl border-[3px] border-[#080414] flex items-center justify-center font-display font-extrabold text-sm" style="background:${col.bg}; color:${col.text};">${this.esc(this.getInitials(p.name))}</span><span class="font-display font-extrabold text-base sm:text-lg uppercase text-white truncate">${this.esc(p.name)}</span></div>
                   <span class="shrink-0 px-3 py-1 rounded-lg border-[2px] border-[#080414] bg-[#ff2e93] text-white text-[11px] font-extrabold uppercase">${t.voteBtn}</span>
                 </button>`;
               }).join('')}
             </div>
-            <button onclick="app.resolveVote(-1)" class="jb-btn w-full py-3.5 bg-[#00e5ff] text-[#080414] font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider">${t.voteNoImposter}</button>
+            <button onclick="app.castVote(-1)" class="jb-btn w-full py-3.5 bg-[#00e5ff] text-[#080414] font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider">${t.voteNoImposter}</button>
           </div>
         `;
       },
@@ -1861,17 +1905,6 @@
               <div class="jb-box-sm bg-[#1b1140] p-3.5"><div class="text-[10px] font-extrabold uppercase tracking-widest text-[#00e5ff] mb-1">${t.majorityQuestion}</div><div class="font-bold text-sm text-white">${this.esc(this.state.currentPair.majority)}</div></div>
               <div class="jb-box-sm bg-[#1b1140] p-3.5"><div class="text-[10px] font-extrabold uppercase tracking-widest text-[#ff2e93] mb-1">${t.imposterQuestion}</div><div class="font-bold text-sm text-white">${this.esc(this.state.currentPair.imposter)}</div></div>
             </div>
-
-            ${!res.noImp && !this.state.lastGuessUsed ? `
-              <div class="jb-box-sm bg-[#241654] p-3.5 space-y-2">
-                <div class="text-xs font-extrabold uppercase text-[#ffd60a]">${t.lastGuessTitle}</div>
-                <p class="text-xs text-white/75">${t.lastGuessDesc}</p>
-                <div class="flex gap-2">
-                  <input type="text" placeholder="${this.esc(t.lastGuessPlaceholder)}" class="flex-1 min-w-0 jb-box-sm bg-[#100926] px-3 py-2 text-xs font-bold text-white" />
-                  <button onclick="app.awardLastGuessBonus()" class="jb-btn jb-btn-compact px-3 bg-[#ffd60a] text-[#080414] text-xs font-extrabold uppercase shrink-0">${t.lastGuessBtn}</button>
-                </div>
-              </div>
-            ` : ''}
 
             <div class="jb-box p-4 space-y-2">
               <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#ffd60a]">${t.leaderboard}</div>
